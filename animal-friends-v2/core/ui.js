@@ -31,9 +31,14 @@
     /** The party logo. It is a drawn sticker, not lettering, so it is an
         image with the app's name as its alt text; core/ui.css sizes it
         from the font-size it inherits, which is how the screens that
-        already resize the logo (#home, .tutor-head) keep working. */
+        resize it (.tutor-head) keep working. Home asks for it on every
+        screen size, and screens.css draws it only where it can be read:
+        on a phone the heading is there for a screen reader and nothing
+        is painted. The width and height are the drawn file's own
+        proportions (840 x 367, redrawn 2026-12-02), so the box is the
+        right shape before the picture arrives. */
     logo() {
-      return `<h1 class="logo"><img src="art/party/party-logo.webp" alt="${esc(APP_NAME)}" width="420" height="182" draggable="false"></h1>`;
+      return `<h1 class="logo"><img src="art/party/party-logo.webp" alt="${esc(APP_NAME)}" width="420" height="184" draggable="false"></h1>`;
     },
 
     /**

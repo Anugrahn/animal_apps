@@ -580,14 +580,24 @@ button.speech:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--whi
 
 /* ---------- the logo: the party sticker (art/party/party-logo.webp) ----------
    The name is drawn, not set, so it is one image. It is measured in `em`
-   of the font-size it inherits, which is how the screens that already
-   resize the logo (#home, .tutor-head, and both landscape rules in
-   screens.css) go on working with no rules of their own. `max-width`
-   means a narrow phone shrinks it rather than letting it run off. */
+   of the font-size it inherits, which is how the screens that resize it
+   (.tutor-head, and #home from a tablet up) go on working with no rules
+   of their own. `max-width` means a narrow window shrinks it rather than
+   letting it run off. (A phone's Home does not draw it at all — see
+   screens.css.) */
 .logo { display: flex; justify-content: center; margin: 0; font-size: var(--fs-2xl); line-height: 0; }
+/* The sticker was redrawn without its white rim (2026-12-02), and a
+   rimless pink-and-purple wordmark has nothing to separate it from a
+   pale sky: measured, the edge of the lettering stood at 1.08:1 against
+   the meadow behind it on a phone and 1.37-1.51:1 on a desktop, which
+   is no edge at all. The first drop-shadow is that missing rim — a
+   tight dark halo that follows the letters' own alpha, so the shape
+   reads on sky, on a waterfall and on grass without re-cutting the
+   file. The second is the shadow it always had. */
 .logo img {
   display: block; width: min(100%, 7.4em); height: auto; max-width: 100%;
-  filter: drop-shadow(0 .07em .06em rgba(120,20,90,.35));
+  filter: drop-shadow(0 0 .045em rgba(42,14,46,.78)) drop-shadow(0 0 .1em rgba(42,14,46,.34))
+          drop-shadow(0 .07em .06em rgba(120,20,90,.4));
 }
 
 .crumb {

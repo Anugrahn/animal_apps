@@ -718,16 +718,27 @@ img.stump::before { display: none; }
    on Home, for a few seconds, over the title (the one thing at the top
    that is not a button). Never in the way: small, one line, and a tap
    puts it away for good. */
+/* It sits at the foot of the screen, not the head: every screen puts its
+   own name across the top (the quest's sign and its date, the app's
+   wordmark over Pick your friend), and the tip used to lie right over
+   it. Down here it crosses only scenery, and it is clear of Home in the
+   corner. */
 .fit-hint {
-  position: fixed; z-index: 11; left: 50%; top: calc(max(var(--gutter), env(safe-area-inset-top)) + var(--space-2));
+  position: fixed; z-index: 11; left: 50%;
+  bottom: calc(max(var(--gutter), env(safe-area-inset-bottom)) + var(--space-2));
   display: flex; align-items: center; gap: var(--space-2); width: max-content;
-  max-width: min(300px, 100vw - 2 * (var(--gutter) + 140px));   /* (clear of the cog and the friend's card) */
+  max-width: min(300px, 100vw - 2 * (var(--gutter) + var(--btn) + var(--space-2)));   /* (clear of Home) */
   padding: 6px 6px 6px 12px; border-radius: var(--radius-pill);
   background: rgba(255,251,241,.94); box-shadow: 0 4px 0 var(--cream-edge), var(--shadow-soft);
   color: var(--ink-brown); font-size: var(--fs-sm); font-weight: 700; line-height: 1.2; cursor: pointer;
-  opacity: 0; translate: -50% -12px; pointer-events: none; transition: opacity var(--dur-medium), translate var(--dur-medium) var(--spring);
+  opacity: 0; translate: -50% 12px; pointer-events: none; transition: opacity var(--dur-medium), translate var(--dur-medium) var(--spring);
 }
 .fit-hint.on { opacity: 1; translate: -50% 0; pointer-events: auto; }
+/* The quest and Today's Study keep a foot at the bottom — the friend, the
+   cake and how many stops are left — so the tip stands above it. */
+body[data-screen="journey"] .fit-hint {
+  bottom: calc(max(var(--gutter), env(safe-area-inset-bottom)) + var(--big) * 1.45);
+}
 .fit-hint-ic { flex: none; width: 1.9em; height: 1.9em; color: var(--nav); fill: var(--nav); }
 .fit-hint-ic .a { fill: color-mix(in srgb, var(--nav) 35%, #fff); }
 .fit-hint-x { flex: none; width: 2em; height: 2em; border-radius: 50%; background: var(--cream-2); color: var(--ink-brown); font-size: 1.1em; line-height: 1; }

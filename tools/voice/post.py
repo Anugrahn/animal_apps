@@ -48,12 +48,16 @@ PEAK_DBTP = -1.0
 BURST = {'tuh', 'puh', 'kuh', 'huh'}   # no voice: just the puff of air
 SHORT = {'buh', 'duh', 'guh'}           # can't be said without a tiny "uh": keep 120 ms
 VOWEL = {'aaah', 'ih', 'eh', 'uh', 'awh'}
+BREATH = {'ssss', 'ffff', 'shhh', 'chh', 'thh', 'ks'}   # breath only: no voice in them
 HOLD = 0.9                    # /s/ /m/ ... held on their own (seconds)
 HOLD_VOWEL = 0.65             # short vowels, held a little less so they stay short vowels
 HOLD_APART = 0.45             # a blend, first time through: each held sound on its own...
 APART_GAP = 0.3               # ...with this much quiet between the sounds
 BLEND_GAP = 0.5               # then a breath
 HOLD_IN_BLEND = 0.35          # then the sounds run together, each held this long
+SAID_ONCE = 0.05              # quiet longer than this ends the sound (a letter sound has no pause in it)
+VOICE_RUN = 0.06              # voice this long inside a breath sound is the voice's own invention
+WORD_TAIL = 0.18              # a last word is at least this long, and has a vowel in it
 
 
 def stretch(y, mult):
@@ -96,13 +100,74 @@ def burst(y, sr):
     return fade(y[:cut], sr, 0.003, 0.015)
 
 
+def sound_runs(y, sr):
+    """The stretches of sound in a take, with a stop's own closure left
+    inside one (quiet shorter than SAID_ONCE is part of the sound)."""
+    runs = []
+    for a, b in librosa.effects.split(y, top_db=35, frame_length=1024, hop_length=128):
+        if runs and a - runs[-1][1] < sr * SAID_ONCE:
+            runs[-1][1] = b
+        else:
+            runs.append([a, b])
+    return runs
+
+
+def once(y, sr):
+    """A letter sound is said once. Chatterbox sometimes says it, stops, and
+    then adds something of its own: another try, a word, a gasp. Keeps the
+    first stretch long enough to be the sound and drops whatever follows."""
+    runs = sound_runs(y, sr)
+    if len(runs) < 2:
+        return y
+    for a, b in runs:
+        if b - a >= sr * 0.12:
+            return y[a:b]
+    return y[runs[0][0]:runs[0][1]]
+
+
+def breath(y, sr):
+    """/s/ /f/ /sh/ are breath: there is no voice in them. Chatterbox cannot
+    read "ssss", so it reaches for the letter's name instead and leaves a
+    vowel beside the hiss — the loud "haa" a parent heard after the letter.
+    Keeps the breath (more energy above 3 kHz than below 1.5 kHz) and cuts
+    out any voice lasting VOICE_RUN or more."""
+    hop = 128
+    S = np.abs(librosa.stft(y, n_fft=1024, hop_length=hop))
+    f = librosa.fft_frequencies(sr=sr, n_fft=1024)
+    voiced = S[f > 3000].sum(axis=0) <= S[f < 1500].sum(axis=0)
+    keep, last, i = [], 0, 0
+    while i < len(voiced):
+        if not voiced[i]:
+            i += 1
+            continue
+        k = i
+        while k < len(voiced) and voiced[k]:
+            k += 1
+        if (k - i) * hop >= sr * VOICE_RUN:
+            keep.append(y[last:min(len(y), i * hop)])
+            last = min(len(y), k * hop)
+        i = k
+    keep.append(y[last:])
+    keep = [p for p in keep if len(p) >= int(sr * 0.02)]
+    if not keep:
+        return y
+    out = keep[0]
+    for p in keep[1:]:                      # join the breath over a 5 ms crossfade
+        n = min(int(sr * 0.005), len(out), len(p))
+        out = np.concatenate([out[:-n], out[-n:] * np.linspace(1, 0, n) + p[:n] * np.linspace(0, 1, n), p[n:]])
+    return out
+
+
 def letter(y, sr, text, held):
     """A pure letter sound from a take of e.g. "tuh" or "ssss"."""
     y, _ = librosa.effects.trim(y, top_db=40)
+    y = once(y, sr)
     if text in BURST:
         return burst(y, sr)
     if text in SHORT:
         return fade(y[:int(sr * 0.12)], sr, 0.003, 0.03)
+    if text in BREATH:
+        y = breath(y, sr)
     return fade(hold(y, sr, min(held, HOLD_VOWEL) if text in VOWEL else held), sr)
 
 
@@ -130,6 +195,16 @@ def together(parts, names, sr):
     return out
 
 
+def is_word(y, sr):
+    """Is this stretch of sound a word? A word lasts WORD_TAIL or more and
+    has a vowel in it: more energy low down than high up."""
+    if len(y) < sr * WORD_TAIL:
+        return False
+    S = np.abs(librosa.stft(y, n_fft=1024, hop_length=128))
+    f = librosa.fft_frequencies(sr=sr, n_fft=1024)
+    return bool(S[f < 1200].sum() > S[f > 3000].sum())
+
+
 def breathe(y, sr, text):
     """Longer pauses: between sentences, at natural breaks and before the
     last word. Gaps inside a phrase are left as they are."""
@@ -139,10 +214,18 @@ def breathe(y, sr, text):
     gaps = [(parts[i][1], parts[i + 1][0]) for i in range(len(parts) - 1)]
     secs = [(b - a) / sr for a, b in gaps]
     want = [PHRASE_GAP if s >= 0.15 else 0 for s in secs]
-    if secs[-1] >= KEEP_GAP:
+    # The take's last quiet is often a stop's own closure, not a pause before
+    # the last word: "box" is said "bo", a moment, "x". A pause put there
+    # leaves the end of the word hanging on its own, a hiss after the line.
+    # So the last gap only grows when what follows it is really a word.
+    last_is_word = is_word(y[parts[-1][0]:parts[-1][1]], sr)
+    if not last_is_word:
+        want[-1] = 0
+    elif secs[-1] >= KEEP_GAP:
         want[-1] = max(want[-1], LAST_WORD_GAP)
     sentences = len(re.findall(r'[.!?]["\')]*\s+\S', text))
-    for i in sorted(range(len(gaps)), key=lambda i: -secs[i])[:sentences]:
+    order = [i for i in sorted(range(len(gaps)), key=lambda i: -secs[i]) if last_is_word or i < len(gaps) - 1]
+    for i in order[:sentences]:
         want[i] = SENTENCE_GAP
     out, last = [], 0
     for (a, b), s, w in zip(gaps, secs, want):

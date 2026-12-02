@@ -16,9 +16,35 @@ online service.
   (/t/ is a puff of air, not "tuh"), builds blends from those sounds, and
   evens the loudness. The numbers come from
   [`animal-friends-v2/docs/research/kids-audio.md`](../../animal-friends-v2/docs/research/kids-audio.md). To
-  change them, edit `post.py`, bump `POST` in `gen.mjs`, and run
-  `node gen.mjs --convert-only`. That takes about 3 minutes and records
-  nothing again.
+  change them, edit `post.py` and run `node convert_again.mjs <app dir> --all`
+  (below), or, when the clips should also get new names,
+  bump `POST` in `gen.mjs` and run `node gen.mjs --convert-only`. Either way
+  it takes about 3 minutes and records nothing again.
+- **What post.py does about a take that says more than the line:** three
+  rules, because Chatterbox cannot read a letter sound and reaches for
+  something that sounds like one.
+  - *A letter sound is said once.* Anything after a pause of 50 ms or more
+    is the voice carrying on by itself — a second try, a word, a breath — and
+    is dropped. (It took half of "ffff" and a hiss off the end of "kwuh".)
+  - */s/ /f/ /sh/ are breath, with no voice in them.* A run of voice of
+    60 ms or more beside the hiss is cut out: Chatterbox read "ssss" as
+    "ess", and the vowel it put there — louder and longer than the /s/
+    itself — is the "haa" a parent heard after the letter.
+  - *A pause goes before the last word, not inside it.* The take's last
+    quiet is often a stop's own closure ("bo—x", "sof—t", "duc—k"), and a
+    pause put there leaves the end of the word hanging on its own. The last
+    gap only grows when what follows it lasts 180 ms and has a vowel in it.
+- **Putting clips through post.py again, keeping their names:**
+  `node convert_again.mjs ../../animal-friends-v2 --all` (or `--sounds` for
+  the letter sounds alone, or `--only-file lines.txt`; `--dry-run` says what
+  would change and writes nothing). `gen.mjs` only ever makes a clip that is
+  missing, so after a `post.py` change `--convert-only` on its own does
+  nothing unless `POST` is bumped — and bumping `POST` renames every clip and
+  rewrites `voice/index.js`, which drops the Indonesian lines `record_id.mjs`
+  put there. This writes the same file names and never touches `index.js` or
+  `files.js`. **Then bump `VERSION` in `animal-friends-v2/sw.js`**: the
+  service worker fetches every clip with `cache: 'reload'`, so a clip keeping
+  its name still reaches phones that have the old one.
 - **Still too fast:** `too-fast.txt` lists the lines still above 150 words a
   minute after `post.py`. The "lively" takes are quick, so these need
   recording again more calmly (see section 9 of the research).
@@ -66,10 +92,26 @@ Then bump `VERSION` in `animal-friends-v2/sw.js`.
   first. Run it plugged in, ideally overnight.
 - **Checking what is recorded:** `.venv/bin/python qa.py --max-words 6 --out qa.json`
   transcribes the clips in `voice/index.js` (short lines first: they are the
-  ones that go wrong) and flags those with words missing or extra, far too
-  long for their words, clipped or very quiet. `--resume` carries on an
-  interrupted run; `--only-file redo.txt` checks just those lines. Whisper mishears names and single words now and then, so
+  ones that go wrong) and flags those with words missing (`words`) or extra
+  (`extra`), far too long for their words (`long`), clipped (`clip`), very
+  quiet (`quiet`), left with something hanging on the end (`tail`) or with
+  voice inside a sound that should be breath alone (`voice`). `--resume`
+  carries on an interrupted run; `--only-file redo.txt` checks just those
+  lines. Whisper mishears names and single words now and then, so
   read the list before trusting it.
+  - `tail` is the last stretch of sound in a clip when a pause of 0.25 s or
+    more sits in front of it, it is 6 dB or more below the loudest sound,
+    it lasts between 60 and 700 ms, and it is not a word (under 180 ms, or
+    with more energy above 3 kHz than below 1.2 kHz). That is a mumble or a
+    breath the voice added, or a word's own ending cut adrift by a pause. For
+    a letter sound, any pause of 50 ms or more inside the clip is flagged
+    (`post.py`'s own `SAID_ONCE`): a letter sound is one sound. A blend is not, because `post.py` spaces one out on
+    purpose.
+  - `voice` is the longest run of voice in a clip — loud frames with more
+    energy below 1.5 kHz than above 3 kHz — and is flagged at 0.12 s or more
+    in `ssss`, `ffff`, `shhh`, `chh`, `thh` and `ks`, which are breath alone.
+    This is the check that catches a gasp stuck to a letter; Whisper cannot,
+    because it cannot read letter sounds at all.
 - **Recording bad lines again:** put them in a file, one a line, and run
   `node gen.mjs --calm --redo redo.txt`. Their old files are deleted and they
   are recorded calmly, in priority order with everything else still to make.

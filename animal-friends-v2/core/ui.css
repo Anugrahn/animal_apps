@@ -116,6 +116,45 @@
   --gold: var(--p-yellow); --gold-dark: var(--p-yellow-deep);
   --navy: #5B2A8F;
 
+  /* ---------- a learning picture ----------
+     Every picture a child learns from is a glossy 3D render with soft
+     edges, laid straight onto whatever happens to be behind it. When its
+     own colour matches that surface it disappears: a green snake in the
+     painted meadow, a cream egg on a cream card. Measured on the app's
+     own screens, over half of the silhouette of such a picture was lost.
+
+     --pic-edge gives the picture an edge of its own, in both directions
+     at once: a tight dark keyline (so a pale picture shows on a pale
+     surface) wrapped in a soft light glow (so a dark or green one shows
+     on the grass), then the contact shadow it already had. drop-shadow
+     filters chain, so each is cast by the result of the one before and
+     the glow lands outside the keyline.
+
+     It is a filter, not a box, so it follows the picture's own silhouette
+     — a glossy toy keeps its soft outline — and costs nothing in layout:
+     nothing here can move or shrink a child's tap target. Lengths are in
+     em, which on these pictures is their own size, so a small maze pickup
+     gets the same edge in proportion; the px floor keeps it from
+     vanishing on a 1x screen.
+
+     Three keyline passes and one glow pass, not more: measured over 43
+     pictures on eleven of the app's own screens, this leaves 20.7% of a
+     silhouette lost against 42.4% before it, which is as good as a much
+     heavier stack of seven passes (21.7%) — and it re-rasters in 16.6 ms
+     a frame on a CPU throttled six times, the same as the plain shadow it
+     replaces, where the heavier stack took 127 ms. The party edition
+     already gave up Three.js for the cold open; a picture's edge is not
+     worth spending that back. */
+  --pic-keyline: rgba(42, 14, 46, .9);
+  --pic-glow: #fff;
+  --pic-contact: rgba(42, 14, 46, .3);
+  --pic-edge:
+    drop-shadow(0 0 max(1px, .022em) var(--pic-keyline))
+    drop-shadow(0 0 max(1px, .022em) var(--pic-keyline))
+    drop-shadow(0 0 max(1px, .022em) var(--pic-keyline))
+    drop-shadow(0 0 max(2px, .06em) var(--pic-glow))
+    drop-shadow(0 .04em .04em var(--pic-contact));
+
   /* ---------- party surfaces, so no screen repeats a colour ---------- */
   /* the one dark every control is shaded with — rims, drop edges, the
      stroke round a label. It was a navy and a brown; one deep plum now

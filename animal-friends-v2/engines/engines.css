@@ -439,10 +439,16 @@ body.still .pad-hint::before { animation: none; opacity: .45; }
 
 /* ---------- trace: follow the line ---------- */
 .stage-trace { gap: 4px; align-items: center; }
-.tr-cue { flex: none; min-height: clamp(46px, 12vmin, 92px); display: flex; align-items: center; justify-content: center; gap: .35em; font-family: var(--emoji); font-size: clamp(22px, 5.600vmin, 38px); line-height: 1.1; }
+/* The tracing cue was the one prompt row in the app with no card under
+   it: the letters and the picture lay straight on the painted scene. It
+   gets the same plate, sized by its own contents, so the row is the same
+   cream card as every other prompt. Only side padding is added — the row
+   keeps its min-height, so the tracing board below it does not move. */
+.tr-cue { flex: none; min-height: clamp(46px, 12vmin, 92px); display: flex; align-items: center; justify-content: center; gap: .35em; font-family: var(--emoji); font-size: clamp(22px, 5.600vmin, 38px); line-height: 1.1;
+  padding: 0 clamp(12px, 3vmin, 22px); background: var(--pic-plate); border-radius: var(--radius-card); box-shadow: var(--pic-plate-lift); }
 .tr-cue .big-e { font-size: clamp(40px, 11vmin, 80px); }     /* (the cue stays its tablet size: the board takes the height) */
-.tr-cue i { font-family: "Fredoka", sans-serif; font-style: normal; font-weight: 700; font-size: clamp(34px, 9vmin, 62px); color: rgba(255,255,255,.55); text-shadow: 0 2px 0 rgba(12,62,66,.3); transition: color .3s, scale .3s var(--spring); }
-.tr-cue i.now { color: #fff; scale: 1.2; } .tr-cue i.got { color: #FFE27A; }
+.tr-cue i { font-family: "Fredoka", sans-serif; font-style: normal; font-weight: 700; font-size: clamp(34px, 9vmin, 62px); color: var(--ink-mute); transition: color .3s, scale .3s var(--spring); }
+.tr-cue i.now { color: var(--violet-deep); scale: 1.2; } .tr-cue i.got { color: var(--go-dark); }
 .tr-pic { margin-left: .4em; font-size: clamp(36px, 10vmin, 70px); }
 .stage-trace .tray-wrap { width: 100%; }
 .tr-tray { height: min(calc(100cqh - var(--pad) * 2.200), calc((100cqw - var(--pad)) * 1.24)); aspect-ratio: 100 / 124; padding: calc(var(--pad) * .8); }
@@ -627,7 +633,22 @@ body.still .tr-start circle { animation: none; }
 .build-slots { padding: 10px 12px 14px; border-radius: 22px; background: linear-gradient(#D9995A, var(--wood) 55%, var(--wood-2)); box-shadow: inset 0 3px 0 rgba(255,230,180,.45), 0 6px 0 var(--wood-dark); }
 .bslot { border-color: rgba(255,244,220,.7); background: rgba(255,244,220,.25); color: #3D8BF2; }
 .bslot.filled { background: var(--cream); box-shadow: 0 5px 0 var(--cream-edge); }
-.build-pic { background: none; filter: drop-shadow(0 8px 6px rgba(60,40,10,.25)); }
+/* ---------- the one card a picture is given where it has none ----------
+   Two places show a picture as the thing being studied with nothing
+   behind it: the word-builder's picture and the tracing cue. Both get the
+   plate from core/ui.css, so they are the same cream card as the question
+   strip and the answer tiles rather than a third surface.
+   Deliberately NOT plated, and why: a picture standing in a painted scene
+   (.story-e, .mz-item, .bin-e on its basket, .pop-b in its bubble,
+   .breath-e in its breathing bubble) keeps --pic-edge alone — a card
+   behind each of those would turn the scene into a row of quiz cards. A
+   picture already inside a cream card (.opt-emoji, .mem-e, .sort-e,
+   .mt-e, .say-pic, .intro-pic, .show .big-e and the rows inside them)
+   has this plate already; a second one would fight it. */
+.build-pic {
+  background: var(--pic-plate); border-radius: var(--pic-plate-radius);
+  box-shadow: var(--pic-plate-lift);
+}
 
 /* maze: a sandy floor inside the wooden frame, round arrow buttons */
 .maze { background: radial-gradient(circle, rgba(170,130,70,.18) 0 1.5px, transparent 2px) 0 0 / 14px 14px, linear-gradient(#F0D9A8, #E7C98E); border-radius: 10px; }

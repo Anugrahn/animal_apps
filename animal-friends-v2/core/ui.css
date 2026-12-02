@@ -155,6 +155,19 @@
     drop-shadow(0 0 max(2px, .06em) var(--pic-glow))
     drop-shadow(0 .04em .04em var(--pic-contact));
 
+  /* The card a picture is given where it has none of its own. It is the
+     same cream card the question strip and the answer tiles are already
+     made of, named once so the two places that need it cannot drift
+     apart. Only a picture that is the thing being studied gets one; a
+     picture standing in a painted scene keeps --pic-edge alone, so the
+     scene is not flattened into a row of cards. */
+  --pic-plate: linear-gradient(var(--cream-hi), var(--cream));
+  /* for a square plate, which is a squircle like every other card here; a
+     plate that is a wide row takes --radius-card instead, because a share
+     of a wide box is an ellipse. Both are tokens, so neither can drift. */
+  --pic-plate-radius: 26%;
+  --pic-plate-lift: inset 0 -6px 0 var(--cream-2), 0 6px 0 var(--cream-edge), var(--shadow-soft);
+
   /* ---------- party surfaces, so no screen repeats a colour ---------- */
   /* the one dark every control is shaded with — rims, drop edges, the
      stroke round a label. It was a navy and a brown; one deep plum now

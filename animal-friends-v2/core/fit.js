@@ -9,10 +9,15 @@
 
    Browsers let a page lock the screen only in fullscreen or as an
    installed app (the manifest asks for fullscreen), and iOS Safari
-   never does, so every lock is a polite try and a refusal is
-   swallowed: the layout works both ways round anyway. Nothing ever
-   blocks the child; a tablet held upright that cannot be turned
-   for it gets one small tip, which a tap puts away for good.
+   never does — it has no screen.orientation.lock at all — so every
+   lock is a polite try and a refusal is swallowed: the layout works
+   both ways round anyway. Because the turn usually cannot be taken,
+   the app asks for it instead: a menu screen that wants landscape and
+   is still held upright gets one small tip, before a game rather than
+   over one. It never blocks the child, it goes by itself, and a tap
+   puts it away for good. Whether it is needed is judged by where the
+   screen actually is, never by the lock's answer: Chrome resolves
+   lock() in a window it cannot rotate, so the promise proves nothing.
 
    It only watches: body[data-screen] (set by core/app.js) and the
    game on the stage (#play-host). No other file calls it.
@@ -79,8 +84,24 @@
     if (forGood) { try { localStorage.setItem(HINT_KEY, 'off'); } catch (e) { /* private window: just this time */ } }
   }
 
-  const tipWanted = () => kind() === 'tablet' && portrait.matches && locked !== 'landscape'
-    && document.body.dataset.screen === 'home' && !tipOff();
+  /* The app ASKS, because it so often cannot TURN. The tip comes up
+     wherever the layout wants landscape and the screen is still upright:
+     a tablet on any screen, a phone that has just opened the maze or
+     coding. What decides is where the screen actually IS, never what the
+     lock promise said — Chrome resolves lock() in a window it cannot
+     rotate (so the old `locked !== 'landscape'` test silently swallowed
+     the tip), and iOS has no lock() to call. It is only a suggestion:
+     nothing is blocked, the game is already playable as held, it goes by
+     itself after a few seconds, and a tap puts it away for good.
+     It stands down for a sheet or the cake, which own the screen, and
+     never comes up over a game in play: a phone's game screen upright
+     has no room left (the band under Back and Home is the friend's
+     bubble and his Say-it-again button, which nothing may cover), and
+     a banner across the task the friend has just set is the wrong
+     moment to ask. So the ask lands before the game, not inside it. */
+  const tipWanted = () => want === 'landscape' && portrait.matches && !tipOff()
+    && document.body.dataset.screen !== 'game'
+    && !document.querySelector('.sheet:not([hidden]), .party.is-on');
 
   function hint() {
     // it goes (or never comes) once the tablet is turned, the lock works, or the child moves on from Home

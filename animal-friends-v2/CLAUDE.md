@@ -35,7 +35,10 @@ Treat `UI_REDESIGN_SPEC.md` as the source of truth for interface presentation an
 - Preserve the current no-build-step approach.
 - Do not introduce a framework or package dependency.
 - Keep the app functional offline.
-- Reuse the existing Three.js character system.
+- Prefer what is already built. Reuse the existing character system rather
+  than rebuilding it — but it is not sacred. Fix it, or take it out, when
+  there is evidence it is not earning its place; say in the commit what the
+  evidence was.
 - Keep child-facing controls large and touch-friendly.
 - Do not redesign each screen independently.
 - Build shared UI primitives first and reuse them everywhere.

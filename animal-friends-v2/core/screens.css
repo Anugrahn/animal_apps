@@ -173,18 +173,46 @@
 }
 .island:focus-visible { outline: 5px solid var(--gold); outline-offset: 2px; border-radius: 30%; }
 .isl-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; object-fit: contain; object-position: 50% 30%; filter: drop-shadow(0 8px 8px rgba(20,60,80,.25)); }
+/* An island's name is one of the four primary controls on Home, so all
+   four are named the same way: a cream plaque with the app's plum ink
+   on it. Four differently coloured pills with white words on them were
+   neither one treatment nor a readable one — white on the orange, gold,
+   red and blue fills measured 1.97, 1.59, 2.72 and 2.28:1, and what was
+   carrying them was a .16em outline, which at 13px type is a 2px stroke
+   closing the middle of every letter. Ink on cream is 7.6:1 and needs no
+   outline; the island's own colour stays as the drop edge under the
+   plaque, which is where it says whose island this is without having to
+   be legible. The white rim is what holds the plaque against grass,
+   sand and water alike. */
 .isl-label {
-  position: absolute; left: 50%; bottom: 17%; translate: -50% 0; white-space: nowrap;
-  padding: .12em .9em .18em; border-radius: var(--radius-pill); font-size: max(1.05em, var(--fs-xs)); font-weight: 700; color: #fff;
-  background: linear-gradient(color-mix(in srgb, var(--c) 70%, #fff), var(--c)); border: .12em solid #fff;
-  -webkit-text-stroke: .16em color-mix(in srgb, var(--c) 40%, var(--deep)); paint-order: stroke fill;
-  text-shadow: 0 .08em 0 color-mix(in srgb, var(--c) 60%, var(--deep));
-  box-shadow: 0 .18em 0 color-mix(in srgb, var(--c) 60%, var(--deep)), 0 .3em .5em rgba(20,40,60,.2);
+  position: absolute; left: 50%; bottom: 13%; translate: -50% 0; white-space: nowrap;
+  padding: .18em .72em .24em; border-radius: var(--radius-pill);
+  /* read off the island it names, and never below the shared small size */
+  font-size: max(1.45em, var(--fs-sm)); font-weight: 700; line-height: 1.16; color: var(--ink-brown);
+  background: linear-gradient(var(--cream-hi), var(--cream));
+  /* A white rim, the island's colour as a keyline all the way round it,
+     then the same colour again a little deeper underneath so the plaque
+     stands off the ground. The keyline is its own ring with no offset:
+     a ring that is offset downwards loses its top edge, and the top edge
+     is the one that has to hold against a sunlit meadow — the plaque's
+     own surface is near white, so it is the keyline and not the surface
+     that separates it from grass, sand and water. */
+  box-shadow: 0 0 0 .1em #fff,
+              0 0 0 .19em color-mix(in srgb, var(--c) 58%, var(--deep)),
+              0 .2em 0 .1em color-mix(in srgb, var(--c) 58%, var(--deep)),
+              0 .38em .45em rgba(20,40,60,.32);
 }
+/* How many stars an island holds is a cue, not a control, and two
+   stacked pills under one small island read as clutter. It becomes a
+   small badge in the island's top corner, clear of the marker that
+   bobs over the recommended one, so the island's foot carries one
+   thing only: its name. */
 .isl-stars {
-  position: absolute; left: 50%; bottom: -2%; translate: -50% 0; display: inline-flex; align-items: center; gap: .25em;
-  padding: .05em .8em .05em .4em; border-radius: var(--radius-pill); background: #fff; color: var(--ink-brown);
-  font-size: max(.8em, var(--fs-xs)); font-weight: 700; line-height: 1.4; box-shadow: 0 .12em 0 rgba(30,70,120,.25);
+  position: absolute; right: 3%; top: 5%; display: inline-flex; align-items: center; gap: .2em;
+  padding: .06em .5em .06em .34em; border-radius: var(--radius-pill);
+  background: linear-gradient(var(--cream-hi), var(--cream)); color: var(--ink-brown);
+  font-size: max(.95em, var(--fs-xs)); font-weight: 700; line-height: 1.3;
+  box-shadow: 0 0 0 .1em #fff, 0 .12em 0 var(--cream-edge), 0 .2em .3em rgba(20,40,60,.25);
 }
 .isl-stars i { width: 1.1em; height: 1.1em; display: inline-grid; color: var(--gold); } .isl-stars i svg { width: 100%; height: 100%; }
 /* the island to try next: a glow and a bouncing marker */

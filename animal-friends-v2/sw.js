@@ -8,7 +8,7 @@
    Bump VERSION whenever any file changes, or returning visitors
    keep the old copy.
    ============================================================ */
-const VERSION = 'af-naura-1.7.0';
+const VERSION = 'af-naura-1.8.0';
 
 const FILES = [
   './', 'index.html', 'privacy.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
@@ -122,12 +122,25 @@ async function each(list, job, at = 16) {
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(VERSION);
-    await each(FILES, file => store(cache, file));
-    // A voice clip that won't come down is skipped, so it never costs the
-    // whole offline copy: the device's voice says that line, and the clip
-    // is stored the first time it plays (see fetch).
-    await each(CLIPS, file => reuse(cache, file).catch(() => false).then(had => had || store(cache, file)).catch(() => {}));
+    /* A picture that will not come down must not cost the whole offline
+       copy. One file failing its three tries used to reject `each`, which
+       threw the install away — so the clips below never started, and the
+       next time the app opened it began again from nothing. */
+    let lost = 0;
+    await each(FILES, file => store(cache, file).catch(() => { lost++; }));
+    if (lost) console.warn(`[sw] ${lost} of ${FILES.length} files did not come down; the app still works online.`);
+
+    /* The voice is 92 MB. It used to be fetched here, inside waitUntil, on
+       sixteen connections at once — so at a party twenty phones pulled two
+       gigabytes through one wifi while the children were waiting on the
+       very clips and pictures that download was crowding out. It now runs
+       after the install, four at a time, so the app is ready at once and
+       the connection stays free for whatever the child is playing. Offline
+       still arrives, a little later; a clip that fails is skipped, the
+       device's voice covers that line, and `fetch` stores it the first time
+       it plays anyway. */
     await self.skipWaiting();
+    each(CLIPS, file => reuse(cache, file).catch(() => false).then(had => had || store(cache, file)).catch(() => {}), 4);
   })());
 });
 

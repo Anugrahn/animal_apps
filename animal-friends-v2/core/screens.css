@@ -1056,3 +1056,14 @@ body.still .pq-cake.is-ready { animation: none; }
   .pq-cert-hero img { width: clamp(32px, 11vh, 62px); }
   .pq-road-stop     { width: clamp(46px, 9vh, 74px); }
 }
+
+/* "Another child's turn?" under the keepsake: a party phone is passed
+   round, and the quest is walked once per device. Quiet on purpose — a
+   parent looking for it will find it, a child reading nothing will not. */
+.pq-cert-next { margin: var(--space-2) 0 0; font-size: var(--fs-xs); color: var(--ink-mute); }
+.pq-cert-next-go {
+  display: inline-block; margin-left: .4em; padding: .25em .9em;
+  font: inherit; font-weight: 800; color: var(--p-purple-deep);
+  background: #fff; border: 2px solid currentColor; border-radius: 99px;
+}
+.pq-cert-next-go[data-armed] { color: #fff; background: var(--p-pink-deep); border-color: var(--p-pink-deep); }

@@ -579,6 +579,8 @@
         <ol class="pq-cert-road" id="pq-road"></ol>
         <p class="pq-cert-foot"><span id="pq-date"></span> · ${AF.U.esc(T.certBy)}</p>
         <button class="pill-go pq-cert-go" id="pq-go">${AF.U.esc(T.certGo)}</button>
+        <p class="pq-cert-next">${AF.U.esc(T.certNext)}
+          <button class="pq-cert-next-go" id="pq-next">${AF.U.esc(T.certNextGo)}</button></p>
       </div>`;
     document.body.appendChild(el);
     $('pq-go').onclick = () => {
@@ -587,6 +589,25 @@
       Audio.setLang('en');
       sheet('party-cert', false);
       goHome();
+    };
+    /* Hands the phone to the next child: everything this guest did is
+       cleared and the party starts again at the friend picker. It is
+       armed by one tap first, the way "Start over" is, so a small hand
+       resting on it cannot wipe a sibling's stars. */
+    $('pq-next').onclick = function () {
+      Audio.SFX.tap();
+      if (!this.dataset.armed) {
+        this.dataset.armed = '1';
+        this.textContent = AF.PARTY.text.certNextSure;
+        return;
+      }
+      Audio.stop();
+      Audio.setLang('en');
+      sheet('party-cert', false);
+      P.reset();
+      applyWorld();
+      renderPick();
+      show('pick');
     };
     return el;
   }
@@ -1314,6 +1335,26 @@
     else if (questOn()) openQuest();
     else { renderHome(); show('home'); }
 
+    /* The phone's own Back — the Android button, and the swipe in from the
+       left edge on an iPhone — is the one gesture a four-year-old reliably
+       finds. The app is the first page in the tab (a guest opens it from the
+       QR code or a message), so without this it leaves the app altogether
+       and a grown-up has to find the link again. One spare history entry is
+       kept ahead of us; Back spends it, we put it straight back, and the
+       press is spent on the app's own way out instead: the sheet on top if
+       there is one, otherwise this screen's Back. On the picker, the quest
+       and Home there is nowhere to go, so the press does nothing, which is
+       what a child expects from the first screen. */
+    history.pushState({ af: 1 }, '');
+    addEventListener('popstate', () => {
+      history.pushState({ af: 1 }, '');
+      const top = openSheets.length && openSheets[openSheets.length - 1].el;
+      const out = top && top.querySelector('[data-esc]');
+      if (out) { out.click(); return; }
+      const back = document.querySelector('.screen.active [data-act="back"], .screen.active #play-back');
+      if (back) back.click();
+    });
+
     deepLink();
   }
 
@@ -1325,6 +1366,12 @@
     const q = new URLSearchParams(location.search);
     const go = q.get('go');
     if (!go) return;
+    /* A guest must never be jumped past the party. Any `?go=` on the link —
+       a leftover from testing, a typo, a retired level id — ends up at
+       show('home'), which would hand them Pinkfong with no choice, the
+       tutorial marked as seen, and no Petualangan Pesta, no cake and no
+       certificate, with nothing looking broken. The quest comes first. */
+    if (questOn() && go !== 'quest') return;
     if (!P.character) P.chooseCharacter(Art.PRESETS[+q.get('friend') || 0]);
     P.markTutorial();
     const part = go.split(':');

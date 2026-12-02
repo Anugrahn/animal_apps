@@ -83,6 +83,12 @@
       certStars: 'bintang',
       certGo: 'Ayo main yang lain!',
       certAgain: 'Piagam',
+      /* Siblings share one phone at a party, and the quest is walked
+         once per device. Without this the next child finds a friend
+         they did not pick and no road of stops at all. */
+      certNext: 'Giliran anak lain?',
+      certNextGo: 'Mulai dari awal',
+      certNextSure: 'Tekan lagi untuk mulai',
       certBy: 'Naura’s Wonderf4ur World'
     },
 

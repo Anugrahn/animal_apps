@@ -50,6 +50,10 @@
     lock: `<rect x="10" y="21" width="28" height="21" rx="6" fill="currentColor"/><path d="M16 21v-5a8 8 0 0 1 16 0v5" ${line(5.5)}/><circle class="a" cx="24" cy="31" r="3.4"/>`,
     drum: `<path d="M7 17v15c0 4.5 7.6 8 17 8s17-3.5 17-8V17" fill="currentColor"/><ellipse class="a" cx="24" cy="17" rx="17" ry="7.5"/><path d="M12 6l11 9M36 6L25 15" ${line(3.5)}/>`,
     plus: `<path d="M24 9v30M9 24h30" ${line(7)}/>`,
+    /* A phone lying on its side with a curved arrow turning over it: on a
+       quest card this has to say "turn me" to a child who cannot read a
+       word of it, and to a parent at a glance. */
+    rotate: `<rect x="5" y="16" width="30" height="21" rx="4.5" fill="currentColor"/><rect class="a" x="9" y="20" width="19" height="13" rx="2"/><path d="M27 10a14 14 0 0 1 14 14" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M41 25l-4.5-6h9z" fill="currentColor"/>`,
     flame: `<path d="M25 3c1 9 12 13 12 25a13 13 0 0 1-26 0c0-6 3-10 6-14 1 4 2 6 4 6 0-7 1-12 4-17z" fill="currentColor"/><path class="a" d="M24 25c3 4 6.500 6 6.500 10.500a6.500 6.500 0 0 1-13 0C17.500 32 21 30 24 25z"/>`,
 
     map: `<path d="M5 12l12-5 14 5 12-5v29l-12 5-14-5-12 5z" fill="currentColor"/><path class="a" d="M17 7v29l14 5V12z"/>`,

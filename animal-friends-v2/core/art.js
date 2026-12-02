@@ -680,10 +680,13 @@
      ============================================================ */
 
   const ART = 'art/';
-  /* The party cast is one painted picture each (art/char/<friend>-idle).
-     Every pose resolves to it; the life comes from MOVES below. */
-  const POSES = { idle: 'idle', cheer: 'idle', happy: 'idle', hmm: 'idle', think: 'idle', talk: 'idle',
-    wave: 'idle', walk: 'idle', point: 'idle', sit: 'idle' };
+  /* Each friend now has five painted pictures (art/char/<friend>-<pose>),
+     so MOVES below has something to cut between: the squash and stretch
+     lands on a character who has actually changed what he is doing, not on
+     one still picture being wobbled. `point` and `sit` have no picture of
+     their own and borrow the nearest one that reads right. */
+  const POSES = { idle: 'idle', cheer: 'cheer', happy: 'cheer', hmm: 'think', think: 'think',
+    talk: 'wave', wave: 'wave', walk: 'walk', point: 'wave', sit: 'idle' };
   //           hat: [x, bottom y, width]  eyes: [x, y, width]  neck: [x, y, width]  hand: [x, y]
   const ANCHOR = {         // measured on each friend's own painted picture
     pinkfong: { hat: [54, 20, 40], eyes: [56, 36, 34], neck: [53, 54, 32], hand: [86, 42] },

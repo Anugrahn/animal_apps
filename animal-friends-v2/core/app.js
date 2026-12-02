@@ -473,11 +473,16 @@
       b.className = 'card jy-card pq-stop' + (done ? ' is-done' : '') + (i === first ? ' is-next' : '')
         + (left && s.key === won ? ' is-won' : '');
       b.style.setProperty('--i', i);
-      b.setAttribute('aria-label', `${i + 1}. ${s.label}${done ? `, selesai, ${stars} bintang` : ''}`);
+      // A stop whose game is laid out sideways wears a small phone-turning
+      // glyph, so a parent can see which one to turn before they start it
+      // rather than being told once by a tip that is gone by stop five.
+      const sideways = AF.Fit && AF.Fit.sideways ? AF.Fit.sideways(s.level) : false;
+      b.setAttribute('aria-label', `${i + 1}. ${s.label}${done ? `, selesai, ${stars} bintang` : ''}${sideways ? ', lebih enak dimiringkan' : ''}`);
       b.innerHTML = `
         <span class="jy-stop">${AF.Icon.jelly(s.mod.id, s.mod.colour, '', s.mod.icon)}<i class="jy-num">${i + 1}</i></span>
         <span class="jy-text"><b>${AF.U.esc(s.label)}</b><small>${AF.U.esc(s.mod.title)}</small></span>
-        ${done ? AF.UI.stars(stars, 'jy-stars') : i === first ? '<span class="jy-end jy-go" data-ic="play"></span>' : ''}`;
+        ${done ? AF.UI.stars(stars, 'jy-stars') : i === first ? '<span class="jy-end jy-go" data-ic="play"></span>' : ''}
+        ${sideways ? `<span class="pq-turn" title="${AF.U.esc(T.turnHint)}">${AF.Icon.svg('rotate')}</span>` : ''}`;
       // Any stop that is not done can be tapped: a party is not the
       // place to tell a guest they are in the wrong order. The road
       // answers the finger before the game is even asked for — the
@@ -1198,7 +1203,6 @@
     $('voice-id').textContent = Audio.hasVoice('id') ? Audio.voiceName('id')
       : 'None found. Add the Indonesian voice in the device’s text-to-speech settings for Bahasa Indonesia.';
     $('stat-char').textContent = P.skin().name + ' the ' + P.skin().species;
-    $('stat-3d').textContent = Art.has3D ? 'On' : 'Not supported here — using flat pictures';
     $('stat-offline').textContent = navigator.serviceWorker && navigator.serviceWorker.controller ? 'Yes'
       : location.protocol === 'file:' ? 'Yes (opened from a file)' : 'After the next visit';
   }

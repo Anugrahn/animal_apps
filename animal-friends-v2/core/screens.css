@@ -1067,3 +1067,14 @@ body.still .pq-cake.is-ready { animation: none; }
   background: #fff; border: 2px solid currentColor; border-radius: 99px;
 }
 .pq-cert-next-go[data-armed] { color: #fff; background: var(--p-pink-deep); border-color: var(--p-pink-deep); }
+
+/* The one quest stop whose game is laid out sideways wears a small
+   phone-turning glyph. It sits in the card's own corner, so it covers
+   nothing and never has to be dismissed — unlike a tip, which is spent
+   on whichever game comes first and gone by the one that needs it. */
+.pq-turn {
+  position: absolute; right: var(--space-2); bottom: var(--space-2);
+  width: 1.5em; height: 1.5em; color: var(--ink-mute); opacity: .75; pointer-events: none;
+}
+.pq-turn svg { width: 100%; height: 100%; display: block; }
+.pq-stop.is-next .pq-turn { color: var(--p-purple-deep); opacity: 1; }

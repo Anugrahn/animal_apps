@@ -2,10 +2,14 @@
    fit.js — which way round the screen should be (v4.2)
    ------------------------------------------------------------
    A tablet plays sideways, everywhere in the app. A phone turns
-   sideways only for the games laid out for it: the maze and coding,
-   where the board gets the full height and the arrows sit under the
-   right thumb (screens.css, engines.css). Memory stays as it is held:
-   on a phone its cards come out bigger upright.
+   sideways only for coding, where the board goes from 331x83 to
+   384x96 — a third more room — and the six controls stop sitting in
+   two muddled rows (screens.css, engines.css). The maze is NOT in
+   that list, measured 2026-12-02: sideways its board stays 331px, the
+   same as upright, while the arrow buttons shrink 70px to 62px. Its
+   only gain is the pad moving under the right thumb, which is not
+   worth asking a parent to turn the phone for. Memory stays as it is
+   held too: on a phone its cards come out 134% bigger upright.
 
    Browsers let a page lock the screen only in fullscreen or as an
    installed app (the manifest asks for fullscreen), and iOS Safari
@@ -25,7 +29,7 @@
 (function (AF) {
   'use strict';
 
-  const SIDEWAYS_GAMES = '.stage-maze, .stage-code';
+  const SIDEWAYS_GAMES = '.stage-code';
   const HINT_KEY = 'af-turn-tip';
   const so = window.screen && screen.orientation;
   const portrait = window.matchMedia('(orientation: portrait)');
@@ -147,7 +151,15 @@
     apply(true);
   }
 
-  AF.Fit = { kind: kind, wanted: wanted, state: () => ({ kind: kind(), want: want, locked: locked }) };
+  /* Is this level's game one of the ones laid out sideways? Asked by the
+     quest road, so the glyph on a card and the turn the app asks for can
+     never drift apart: both read SIDEWAYS_GAMES, and a game's stage class
+     is `stage-` plus its own type. */
+  const sideways = (level) => !!(level && level.type && SIDEWAYS_GAMES.split(',')
+    .some(sel => sel.trim() === '.stage-' + level.type));
+
+  AF.Fit = { kind: kind, wanted: wanted, sideways: sideways,
+    state: () => ({ kind: kind(), want: want, locked: locked }) };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

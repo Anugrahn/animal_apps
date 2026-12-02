@@ -89,6 +89,9 @@
       certNext: 'Giliran anak lain?',
       certNextGo: 'Mulai dari awal',
       certNextSure: 'Tekan lagi untuk mulai',
+      /* On the one stop whose game is laid out sideways. Written for the
+         parent holding the device, not the child, who cannot read it. */
+      turnHint: 'Lebih enak dimainkan sambil HP dimiringkan',
       certBy: 'Naura’s Wonderf4ur World'
     },
 

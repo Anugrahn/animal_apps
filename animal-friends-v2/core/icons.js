@@ -206,9 +206,10 @@
   const GRAPHEME = /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?|\p{Emoji_Modifier})*/gu;
   const look = (e) => EMOJI[e] || EMOJI[e.replace(/\uFE0F/g, '')] || EMOJI[e + '\uFE0F'];
   /* Paintings a child reads as the same thing, counted as one by
-     Icon.looksLike. pic/leg is painted as a foot, so "foot" and "leg"
-     are one picture until the leg is repainted. */
-  const ALIKE = { 'pic/leg': 'pic/foot' };
+     Icon.looksLike. Empty since 2026-12-02: the leg was repainted as a
+     leg with a knee, so it is no longer the same picture as the foot.
+     Add a pair here if two paintings ever collide again. */
+  const ALIKE = {};
   function emojiPics(root) {
     const list = root.querySelectorAll ? Array.from(root.querySelectorAll(EMOJI_IN)) : [];
     if (root.matches && root.matches(EMOJI_IN)) list.push(root);

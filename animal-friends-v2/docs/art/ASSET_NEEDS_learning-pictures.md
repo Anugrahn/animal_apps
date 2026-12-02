@@ -284,3 +284,37 @@ floor, no scenery. Same slight front-top angle, same size.
    feelings habits planet maze memory songs stories` — the `emoji: … not
    painted:` line should shrink by one for every picture cut in. It read
    **30 not painted** when this file was written.
+
+## Pictures that showed the wrong thing (2026-12-02)
+
+A picture can load perfectly and still teach the wrong word. These were
+found by reading every lesson line that asks for the emoji, then looking
+at the painting it resolves to. Nine were repainted from one Codex sheet
+(`05-baru-dari-codex/need2-fix-1.png`, cut 3×3):
+
+| emoji | file | was | now |
+|---|---|---|---|
+| 🦵 | `pic/leg` | an orange foot, pixel-for-pixel the same idea as `pic/foot` | a leg with a knee — so it serves both "leg" (phonics short e) and "knee" (silent k) |
+| 🌸 🌼 | `world/flowers` | a clump of garden bushes | one pink blossom on a stem |
+| 🏠 🏡 | `world/house` | a house inside a garden with a path | the house alone |
+| 🪨 | `world/rock` | a flat rock with grass growing on it | one boulder |
+| 🌴 | `world/palm` | three palms on a sand island | one palm tree |
+| ✋ | `pic/hand` | a four-fingered paw | a human hand, five fingers, palm lines |
+| 👆 | `pic/act-touch` | a green paw with a yellow ring | a hand pointing |
+| 🤸 | `pic/act-jump` | a star | a child jumping |
+| 🙋 | `pic/act-handup` | a green paw | a child pointing at himself ("aku") |
+
+`ALIKE` in `core/icons.js` existed only to stop leg and foot being
+offered in the same round while they were the same painting. It is empty
+now; leave the mechanism, it is what `content/bank.js` dedupes with.
+
+### Still wrong, no painting to put there yet
+
+- **`pic/act-wave` (👋) is a puppy.** `content/life.js` uses 👋 for
+  "Say, come and play" — a child reads a dog, not a greeting.
+  Needs: a hand waving, same palette as the new `pic/hand`.
+- **`pic/act-walkaway` (🚶) stands in for "goodbye"** in
+  `content/english.js` (`{ pic: '🚶', word: 'goodbye' }`). The walking
+  dino is right for "Walk away" and "Leave them" in `life.js`, but
+  goodbye wants the waving hand above. Once it exists, point that one
+  line at 👋 instead of repainting the walker.

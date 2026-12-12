@@ -8,7 +8,7 @@
    Bump VERSION whenever any file changes, or returning visitors
    keep the old copy.
    ============================================================ */
-const VERSION = 'af-naura-2.0.2';
+const VERSION = 'af-naura-2.0.3';
 
 const FILES = [
   './', 'index.html', 'privacy.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
@@ -47,10 +47,10 @@ const FILES = [
   'art/prop/stem-tubes.webp', 'art/prop/stem-volcano.webp', 'art/ui/card-blue.webp', 'art/ui/card-green.webp',
   'art/ui/card-orange.webp', 'art/ui/card-pink.webp', 'art/ui/card-purple.webp', 'art/ui/card-red.webp',
   'art/ui/card-teal.webp', 'art/ui/card-yellow.webp', 'art/ui/dot-blue.webp', 'art/ui/dot-white.webp',
-  'art/ui/heart.webp', 'art/ui/map.webp', 'art/ui/medal.webp', 'art/ui/mem-fish.webp', 'art/ui/mem-flower.webp',
-  'art/ui/mem-front-glow.webp', 'art/ui/mem-front-star.webp', 'art/ui/mem-front.webp', 'art/ui/mem-heart.webp',
-  'art/ui/mem-leaf.webp', 'art/ui/mem-moon.webp', 'art/ui/mem-paw.webp', 'art/ui/mem-star.webp',
-  'art/ui/mem-sun.webp', 'art/ui/next.webp', 'art/ui/sparkle.webp', 'art/ui/speech.webp', 'art/ui/star-btn.webp',
+  'art/ui/heart.webp', 'art/ui/map.webp', 'art/ui/medal.webp', 
+  'art/ui/mem-front-glow.webp', 'art/ui/mem-front-star.webp', 'art/ui/mem-front.webp', 
+  'art/ui/mem-paw.webp', 
+  'art/ui/next.webp', 'art/ui/sparkle.webp', 'art/ui/speech.webp', 'art/ui/star-btn.webp',
   'art/ui/thought.webp', 'art/ui/thumbs.webp', 'art/ui/trophy.webp',
   'art/world/blocks.webp', 'art/world/pond.webp', 'art/world/volcano.webp', 'art/world/waterfall.webp',
   'art/subj/bahasa.webp', 'art/subj/coding.webp', 'art/subj/feelings.webp', 'art/subj/habits.webp',

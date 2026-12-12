@@ -338,10 +338,10 @@
 
   /* ============================================================
      MEMORY
-     level: { n, pairs: [{ w, e }], words?, clay?, peek? }
+     level: { n, pairs: [{ w, e }], words?, shapes?, peek? }
         or  pairs: [{ w, a: face, b: face }]   face = { e | t | html }
      With `words`, one card of each pair shows the written word.
-     With `clay`, the cards are the soft shapes from the toy box.
+     With `shapes`, the cards are the shapes from the toy box.
      With `peek` (and on every Basic level), every card is shown for
      a moment first.
 
@@ -350,28 +350,23 @@
      do not.
      ============================================================ */
 
-  /* White shapes pressed into coloured clay. */
-  const dot = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
-  const CLAY = [
-    ['star', '#F6C453', '<path d="M24 5l5.600 12.300 13.400 1.500-10 9.100 2.800 13.200L24 34.400 12.200 41.100 15 27.900 5 18.800l13.400-1.500z"/>'],
-    ['moon', '#EE6B6E', '<path d="M31 6a18.500 18.500 0 1 0 11.500 30.500A15.500 15.500 0 0 1 31 6z"/>'],
-    ['sun', '#6CC27A', dot(24, 24, 9.500) + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<rect x="21.800" y="4" width="4.400" height="7.500" rx="2.200" transform="rotate(${a} 24 24)"/>`).join('')],
-    ['heart', '#A98BE0', '<path d="M24 41C9.500 30.500 5 20.500 11 13.500c4.500-5 11-3 13 2.500 2-5.500 8.500-7.500 13-2.500 6 7 1.500 17-13 27.500z"/>'],
-    ['fish', '#4D9DE0', '<path d="M5 24c6-9.500 19-12 28-4.500l9-7v23l-9-7C24 36 11 33.500 5 24z"/>'],
-    ['leaf', '#55B985', '<path d="M7 41C7 20 19 8 42 7c0 23-12 35-35 34z"/>'],
-    ['flower', '#F2A03D', [0, 72, 144, 216, 288].map(a => `<circle cx="24" cy="12.500" r="7.500" transform="rotate(${a} 24 24)"/>`).join('') + dot(24, 24, 6)],
-    ['cloud', '#5FB6D9', '<path d="M13 37a8.500 8.500 0 0 1-1-17 11.500 11.500 0 0 1 22-2.500A9.800 9.800 0 0 1 36 37z"/>'],
-    ['drop', '#EC7FA9', '<path d="M24 5c8.500 11 13 18 13 24a13 13 0 0 1-26 0c0-6 4.500-13 13-24z"/>'],
-    ['tree', '#8C7AE6', '<path d="M24 4l13 17h-6.500l9 12H28v9h-8v-9H8.500l9-12H11z"/>']
+  /* The soft shapes from the toy box, as the paintings the rest of the
+     app already uses, so a child sees a real tree and a real fish
+     instead of a white glyph. Every picture exists in art/. */
+  const SHAPES = [
+    { w: 'star', e: '⭐' }, { w: 'moon', e: '🌙' }, { w: 'sun', e: '☀️' },
+    { w: 'heart', e: '❤️' }, { w: 'fish', e: '🐟' }, { w: 'leaf', e: '🍁' },
+    { w: 'flower', e: '🌸' }, { w: 'cloud', e: '☁️' }, { w: 'drop', e: '💧' },
+    { w: 'tree', e: '🌳' }
   ];
-  const clay = (c) => ({ html: `<span class="clay" style="--h:${c[1]}"><svg viewBox="0 0 48 48" fill="#fff">${c[2]}</svg></span>` });
-  /* painted card backs (art/ui/mem-*), in the same order as their colours */
-  const MEMBACK = ['paw', 'star', 'heart', 'moon', 'flower', 'leaf', 'fish', 'sun'];
-  const BACKS = ['#F6C453', '#EE6B6E', '#6CC27A', '#A98BE0', '#4D9DE0', '#55B985', '#F2A03D', '#8C7AE6'];
+  /* One card back on every card of every level: a paw pressed into warm
+     yellow clay, so the whole tray reads as one animal deck. */
+  const BACK = '#F6C453';
+  const PAW = new URL('art/ui/mem-paw.webp', location.href).href;
 
   E.memory = function (S) {
     const lv = S.level;
-    const source = lv.clay ? CLAY.map(c => ({ w: c[0], a: clay(c), b: clay(c) })) : lv.pairs;
+    const source = lv.shapes ? SHAPES : lv.pairs;
     const n = Math.min(source.length, lv.n + (S.api.stretch ? 1 : 0));
     const pairs = U.shuffle(source).slice(0, n);
     const cards = U.shuffle(pairs.reduce((all, p, i) => all.concat([
@@ -397,7 +392,7 @@
       <div class="tray-wrap">
         <div class="tray mem-tray" style="--pc:${cols};--pr:${Math.ceil(total / cols)};--lc:${Math.ceil(total / lrows)};--lr:${lrows}">
           ${cards.map((c, i) => `
-            <button class="mem" data-i="${i}" style="--i:${i};--h:${lv.clay ? BACKS[0] : BACKS[(i + Math.floor(i / cols)) % BACKS.length]};--back:url(${new URL('art/ui/mem-' + (lv.clay ? 'paw' : MEMBACK[(i + Math.floor(i / cols)) % MEMBACK.length]) + '.webp', location.href).href})" aria-label="Card ${i + 1}">
+            <button class="mem" data-i="${i}" style="--i:${i};--h:${BACK};--back:url(${PAW})" aria-label="Card ${i + 1}">
               <span class="mem-in">
                 <span class="mem-back">${AF.Icon.svg('paw')}</span>
                 <span class="mem-front">${face(c.face)}</span>

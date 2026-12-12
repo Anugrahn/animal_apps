@@ -108,9 +108,9 @@
     levels: AF.tiers([
       /* ---- Basic: a first look at the cards, few pairs ---- */
       { id: 'g1', title: 'Three pairs', icon: '🐶', type: 'memory', n: 3, peek: true, pairs: W.animals },
-      { id: 'g6', title: 'Clay shapes', icon: '⭐', type: 'memory', n: 4, peek: true, clay: true },
+      { id: 'g6', title: 'Sun & moon', icon: '⭐', type: 'memory', n: 4, peek: true, shapes: true },
       { id: 'g2', title: 'Four pairs', icon: '🍎', type: 'memory', n: 4, pairs: W.food },
-      { id: 'g7', title: 'Five pairs', icon: '🧸', type: 'memory', n: 5, clay: true }
+      { id: 'g7', title: 'Five pairs', icon: '🧸', type: 'memory', n: 5, shapes: true }
     ], [
       /* ---- Intermediate: more cards, and pairs that are not twins ---- */
       { id: 'g3', title: 'Six pairs', icon: '🚗', type: 'memory', n: 6, pairs: W.go.concat(W.nature) },

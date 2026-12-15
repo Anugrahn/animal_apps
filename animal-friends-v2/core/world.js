@@ -130,15 +130,31 @@
      picture, in the order a child meets them walking up from the beach. */
   const ISLETS = [[49, 70], [76, 51], [25, 43], [49, 28], [82, 36]];
 
+  /* The same five islets in art/bg-island-wide.jpg, the picture a screen
+     on its side gets (screens.css, `min-aspect-ratio: 1/1`). There the
+     chain lies across the width, so a child reads it left to right.
+     Measured off the painting itself, not guessed: each is the centre of
+     a flat grass top. */
+  const ISLETS_WIDE = [[13.4, 60], [31.3, 43], [49.8, 61], [68.1, 43], [86.8, 60]];
+
   function areaPath(host, area, items, onPick) {
-    // On a narrow phone the picture is wider than the screen; keep every
-    // landmark inside the part that shows.
-    const vis = Math.min(1, window.innerWidth / Math.max(window.innerWidth, window.innerHeight * 2 / 3));
+    const wide = AF.UI.wideBoard();
+    /* Three of the four islands have three subjects and the painting has
+       five islets. Upright, the spare two sit above the last landmark and
+       read as more world further on. Across, a gap at one end just looks
+       like something failed to draw, so the chain is centred instead. */
+    const all = wide ? ISLETS_WIDE : ISLETS;
+    const from = wide ? Math.max(0, Math.floor((all.length - items.length) / 2)) : 0;
+    const isles = all.slice(from).concat(all.slice(0, from));
+    // On a narrow phone the upright picture is wider than the screen; keep
+    // every landmark inside the part that shows. (The wide picture is never
+    // wider than the screen, so it needs no such nudging.)
+    const vis = wide ? 1 : Math.min(1, window.innerWidth / Math.max(window.innerWidth, window.innerHeight * 2 / 3));
     const lo = 50 - vis * 50 + 13, hi = 50 + vis * 50 - 13;
     const at = (p) => `left:${Math.max(lo, Math.min(hi, p[0]))}%;top:${p[1]}%`;
     host.className = 'board board-isles';
     host.innerHTML = items.map((it, i) => {
-      const m = it.mod, all = it.done >= it.of, p = ISLETS[i % ISLETS.length];
+      const m = it.mod, all = it.done >= it.of, p = isles[i % isles.length];
       return `<button class="lm${it.rec ? ' is-rec' : ''}${all ? ' is-done' : ''}" data-i="${i}" style="${at(p)};--c:${m.colour};--i:${i}"
           aria-label="${m.title}, ${it.done} of ${it.of} stages done">
         ${AF.Icon.jelly(m.id, m.colour, 'lm-ic', m.icon)}
@@ -149,9 +165,18 @@
     }).join('') + '<span class="lm-me"></span>';
     host.querySelectorAll('.lm').forEach(b => b.addEventListener('click', () => onPick(items[+b.dataset.i].mod)));
     const rec = Math.max(0, items.findIndex(x => x.rec));
-    const p = ISLETS[rec % ISLETS.length];
+    const p = isles[rec % isles.length];
     const me = host.querySelector('.lm-me');
-    me.style.cssText = at(p) + (p[0] > 50 ? ';--side:-1' : '');   // on the side with room
+    /* On the side with room. Upright that is away from the middle of the
+       picture; across it is away from the rest of the chain, which passes
+       both shoulders of every islet but the end ones -- and then back
+       inward at the two ends, where the friend reaches about a sixth of
+       the board past the islet and would otherwise step off it. */
+    const REACH = 18;
+    let side = wide ? (p[0] < 50 ? -1 : 1) : (p[0] > 50 ? -1 : 1);
+    if (wide && side < 0 && p[0] < REACH) side = 1;
+    if (wide && side > 0 && p[0] > 100 - REACH) side = -1;
+    me.style.cssText = at(p) + (side < 0 ? ';--side:-1' : '');
     AF.Art.paint(me, null, 'idle');
   }
 

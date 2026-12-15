@@ -25,6 +25,21 @@
 (function (AF) {
   'use strict';
 
+  /* ---------- where the stones stand ----------
+     The middle of the dirt path, in percent of the picture it is painted
+     in, as a chain of points the stones are spread evenly along.
+     PATH_TALL follows art/bg-map.jpg from the bottom of the picture to
+     the top; PATH_WIDE follows art/bg-map-wide.jpg from the lower left
+     across to the upper right, which is the board a screen on its side
+     gets (core/screens.css, `min-aspect-ratio: 1/1`). The wide one was
+     traced off the painting's own sand rather than guessed, and stops
+     short of both corners so the first stone's name and the last one's
+     chest stay on the screen. */
+  const PATH_TALL = [[52, 90], [36, 84], [29, 76], [42, 70], [62, 63], [78, 57], [66, 51], [45, 47],
+    [27, 42], [24, 38], [35, 33], [55, 29], [70, 25]];
+  const PATH_WIDE = [[4.6, 78.0], [11.4, 71.5], [17.5, 62.4], [23.6, 53.3], [31.8, 51.8], [40.4, 51.8],
+    [49.0, 51.8], [56.5, 47.9], [62.6, 38.8], [68.7, 29.7], [75.5, 23.3], [83.5, 20.8], [92.1, 20.8]];
+
   const Levels = {
 
     starsFor(mistakes, level) {
@@ -112,15 +127,18 @@
       const levels = all.filter(l => (l.tier || 0) === (tier || 0));
       const mid = moduleDef.id;
       const n = levels.length;
-      /* The stones sit on the dirt path painted in art/bg-map.jpg. These
-         points follow its middle, from the bottom of the picture to the
-         top, in percent of the picture; the stones are spread evenly
-         along it and the chest waits at the last bend. */
-      const PATH = [[52, 90], [36, 84], [29, 76], [42, 70], [62, 63], [78, 57], [66, 51], [45, 47],
-        [27, 42], [24, 38], [35, 33], [55, 29], [70, 25]];
+      /* The stones sit on the dirt path painted into the board. The two
+         boards are painted for the two shapes of screen, so there are two
+         sets of points; `wide` picks the one the CSS is showing. `ar`
+         turns a step in x-percent into the same units as a step in
+         y-percent, which depends on the picture's shape, so the stones
+         come out evenly spaced on both. */
+      const wide = AF.UI.wideBoard();
+      const PATH = wide ? PATH_WIDE : PATH_TALL;
+      const ar = wide ? 3 / 2 : 2 / 3;
       const seg = [], cum = [0];
       for (let i = 1; i < PATH.length; i++) {
-        const a = PATH[i - 1], b = PATH[i], l = Math.hypot((b[0] - a[0]) * 2 / 3, b[1] - a[1]);
+        const a = PATH[i - 1], b = PATH[i], l = Math.hypot((b[0] - a[0]) * ar, b[1] - a[1]);
         seg.push(l); cum.push(cum[i - 1] + l);
       }
       const along = (t) => {                          // a point t (0–1) of the way along

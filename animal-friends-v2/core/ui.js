@@ -21,8 +21,20 @@
 
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  /* The painted boards (the island and the level map) come in two
+     shapes: a 2:3 picture for an upright screen and a 3:2 one for a
+     screen on its side. The swap is made in CSS (screens.css); this is
+     the same question in JavaScript, because the islets and the path
+     are painted in different places in the two pictures and the code
+     that puts landmarks on them has to know which it is drawing on.
+     One media query, asked in one place, so the two cannot drift. */
+  const wide = window.matchMedia('(min-aspect-ratio: 1/1)');
+
   const UI = {
     stump: '<img class="stump" src="art/world/stump.webp" alt="" aria-hidden="true" draggable="false">',
+
+    /** true when the painted board is the wide picture. */
+    wideBoard() { return wide.matches; },
 
     logo() {
       return '<h1 class="logo sign" aria-label="Animal Friends"><span data-t="Animal">Animal</span><span data-t="Friends">Friends</span></h1>';

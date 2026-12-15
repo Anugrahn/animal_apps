@@ -353,41 +353,71 @@ body.still .jy-end.jy-go { animation: none; }
 .jy-chest svg { width: 100%; height: auto; display: block; }
 
 /* ---------- painted boards: the island and the level map ----------
-   art/bg-island.jpg and art/bg-map.jpg, 2:3 pictures. On an upright
-   screen the picture fills it; on a wide one it stands in the middle
-   with the same picture, blurred, behind it (ui.css). Everything on
-   it is placed in percent of the picture, so it stays on the painted
-   islets and path at any size. */
+   art/bg-island.jpg and art/bg-map.jpg, 2:3 pictures for an upright
+   screen, which they fill. A screen on its side gets the 3:2 pair
+   instead, below. Whatever either leaves over -- a sliver beside the
+   upright picture on a tablet, the sides of the wide one on a very wide
+   screen -- is the same picture again, blurred (ui.css). Everything on
+   a board is placed in percent of its picture, so it stays on the
+   painted islets and path at any size. */
 .board {
   --bw: max(100vw, 66.667vh);
-  --u: calc(var(--bw) * .19);
+  /* --bw is how wide the board is drawn; --bsz is the length the things
+     standing on it are measured against. They are the same for the
+     upright picture, and differ for the wide one, which is half again as
+     wide for the same scene -- so an islet's landmark and a path's stone
+     keep one size in both, from one set of ratios. */
+  --bsz: var(--bw);
+  --u: calc(var(--bsz) * .19);
   position: absolute; z-index: 0; left: 50%; top: 50%; translate: -50% -50%;
   width: var(--bw); aspect-ratio: 2 / 3; background: center / 100% 100% no-repeat;
 }
 @media (min-aspect-ratio: 4/5) { .board { --bw: 66.667vh; box-shadow: 0 0 40px rgba(0,30,60,.25); } }
 .board-isles { background-image: url(../art/bg-island.jpg); }
 .board-map { background-image: url(../art/bg-map.jpg); }
+
+/* ---------- the same two boards, painted for a screen on its side ----------
+   art/bg-island-wide.jpg and art/bg-map-wide.jpg are 3:2 pictures of the
+   same world, with the islets and the path laid across the width. An
+   upright picture on a landscape screen can only ever be 2/3 of the
+   height wide -- a 480px column on a 1280x720 laptop, with a blurred
+   copy of itself filling the rest of the screen. These fill it.
+   The islets and the path are painted in different places in the two
+   pictures, so core/world.js and core/levels.js keep a second set of
+   coordinates and choose with AF.UI.wideBoard(), which asks this very
+   media query. Change the query here and change it there. */
+@media (min-aspect-ratio: 1/1) {
+  .board { --bw: min(100vw, 150vh); --bsz: calc(var(--bw) * .6667); aspect-ratio: 3 / 2; }
+  .board-isles { background-image: url(../art/bg-island-wide.jpg); }
+  /* a little more, so a stone sits on the wide picture's path with the
+     same margin of sand round it as it has on the upright one */
+  .board-map { background-image: url(../art/bg-map-wide.jpg); --bsz: calc(var(--bw) * .76); }
+  /* The islets stand side by side here, so the friend stands at the
+     islet's shoulder, on its ring of boulders, rather than up beside the
+     icon where it would cover the next islet's name. */
+  .lm-me { width: calc(var(--bsz) * .2); translate: calc(-50% + var(--side, 1) * 82%) -46%; }
+}
 #area > :not(.board), #map > :not(.board) { position: relative; z-index: 2; }
 #area .hud-home, #map .hud-home { position: absolute; z-index: 4; }
 
 /* ---------- 2c. one island: a subject on each painted islet ---------- */
-.lm { position: absolute; z-index: 1; width: 25%; translate: -50% -66%; display: grid; justify-items: center; animation: drop-in .55s var(--spring) backwards; animation-delay: calc(var(--i) * 90ms); }
-.lm-ic { position: relative; z-index: 1; width: 62%; font-size: calc(var(--bw) * .06); animation: bob 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.7s); box-shadow: inset 0 0 0 2px rgba(255,255,255,.6), 0 0 0 3px var(--hd), 0 calc(var(--bw) * .012) 0 color-mix(in srgb, var(--h) 60%, var(--deep)), 0 calc(var(--bw) * .03) calc(var(--bw) * .025) rgba(10,40,60,.35); }
+.lm { position: absolute; z-index: 1; width: calc(var(--bsz) * .25); translate: -50% -66%; display: grid; justify-items: center; animation: drop-in .55s var(--spring) backwards; animation-delay: calc(var(--i) * 90ms); }
+.lm-ic { position: relative; z-index: 1; width: 62%; font-size: calc(var(--bsz) * .06); animation: bob 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.7s); box-shadow: inset 0 0 0 2px rgba(255,255,255,.6), 0 0 0 3px var(--hd), 0 calc(var(--bsz) * .012) 0 color-mix(in srgb, var(--h) 60%, var(--deep)), 0 calc(var(--bsz) * .03) calc(var(--bsz) * .025) rgba(10,40,60,.35); }
 .lm-name {
   margin-top: 4%; position: relative; z-index: 2; white-space: nowrap;
-  padding: .08em .8em .14em; border-radius: var(--radius-pill); font-weight: 700; font-size: clamp(14px, calc(var(--bw) * .036), 22px); color: #fff;
+  padding: .08em .8em .14em; border-radius: var(--radius-pill); font-weight: 700; font-size: clamp(14px, calc(var(--bsz) * .036), 22px); color: #fff;
   background: linear-gradient(color-mix(in srgb, var(--c) 70%, #fff), var(--c)); border: 2px solid #fff;
   -webkit-text-stroke: .16em color-mix(in srgb, var(--c) 40%, var(--deep)); paint-order: stroke fill;
   text-shadow: 0 1px 0 color-mix(in srgb, var(--c) 55%, var(--deep)); box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 55%, var(--deep));
 }
-.lm-stars { font-size: clamp(16px, calc(var(--bw) * .04), 26px); margin-top: 3px; padding: 1px 6px 2px; border-radius: 99px; background: rgba(255,255,255,.85); }
+.lm-stars { font-size: clamp(16px, calc(var(--bsz) * .04), 26px); margin-top: 3px; padding: 1px 6px 2px; border-radius: 99px; background: rgba(255,255,255,.85); }
 /* (stages still to win are mid grey, not white on white: a started subject never looks empty) */
 .lm-stars i:not(.on) > img.pic { filter: grayscale(1) opacity(.42); }
 .lm-chest { position: absolute; z-index: 2; right: -6%; top: -4%; width: 34%; }
 .lm-chest svg { width: 100%; height: auto; display: block; }
 .lm .lm-ic.painted { box-shadow: none; width: 70%; }
 .lm.is-rec .lm-ic { filter: drop-shadow(0 0 12px rgba(255,230,120,1)) drop-shadow(0 0 4px #fff); }
-.lm-me { position: absolute; z-index: 2; width: 17%; translate: calc(-50% + var(--side, 1) * 105%) -78%; pointer-events: none; animation: pop-in .5s var(--spring) .3s backwards; }
+.lm-me { position: absolute; z-index: 2; width: calc(var(--bsz) * .17); translate: calc(-50% + var(--side, 1) * 105%) -78%; pointer-events: none; animation: pop-in .5s var(--spring) .3s backwards; }
 
 /* ---------- 3. level map: stones on the painted dirt path ---------- */
 #map { gap: var(--space-2); }
@@ -926,14 +956,10 @@ body.lite .sheet.full { backdrop-filter: none; -webkit-backdrop-filter: none; ba
 }
 
 /* ---------- the island and the level map on a phone on its side ----------
-   The painted board is a tall picture, so on a short wide screen it is
-   drawn larger than the screen and moved so the islets (or the stone path)
-   sit between the title and the bottom edge; landmarks and stones grow
-   with it. (What is cut off is sand and sea at the very bottom.) */
+   The wide picture above already fills a screen on its side; only the
+   lettering needs to come down, because a phone lying flat is short. */
 @media (orientation: landscape) and (max-height: 560px) {
-  .board-isles { --bw: 83.333vh; top: calc(var(--btn) + 26px + 40vh); }
-  .lm-name { font-size: clamp(13px, calc(var(--bw) * .04), 20px); }
-  .board-map { --u: calc(var(--bw) * .23); }    /* (bigger stones; the path already fills the height) */
+  .lm-name { font-size: clamp(13px, calc(var(--bsz) * .04), 20px); }
   .lv-name { font-size: var(--fs-xs); }
   /* four or five stage tabs: two neat columns beside the map */
   #map .tabs.many { display: grid; grid-template-columns: repeat(2, auto); gap: var(--space-1); }

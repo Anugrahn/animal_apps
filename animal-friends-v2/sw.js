@@ -8,7 +8,7 @@
    Bump VERSION whenever any file changes, or returning visitors
    keep the old copy.
    ============================================================ */
-const VERSION = 'af-v4.4.2';
+const VERSION = 'af-v4.4.3';
 
 const FILES = [
   './', 'index.html', 'privacy.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
@@ -201,7 +201,11 @@ self.addEventListener('fetch', (e) => {
   }
   // A voice line not stored at install (a name line for a suggested
   // name) is stored the first time it plays, for next time offline.
-  const keep = url.pathname.includes('/voice/');
+  // The wide island and map pictures are the same bargain: a phone held
+  // upright never asks for them (the CSS only fetches a background whose
+  // media query matches), so they are not worth 1 MB of every install --
+  // but a laptop that has opened the island once keeps it for offline.
+  const keep = url.pathname.includes('/voice/') || /-wide\.jpg$/.test(url.pathname);
   const range = e.request.headers.get('range');
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(hit => hit ? (range ? piece(hit, range) : hit) :

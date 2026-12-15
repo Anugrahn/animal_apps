@@ -239,71 +239,67 @@
       <details class="g-row">
         <summary><span class="g-ic" data-ic="journey" style="--h:#A45CE0"></span>How the lessons work</summary>
         <div class="g-body grown-how">
-          <p>The four core subjects are modelled on the curriculum Danbi Education describes for its <b>Wink</b> home-learning
-            programme (Korea; Animal Friends is not affiliated with it): short daily lessons, each one a small road from a new idea to using it:
-            <b>concept → practice → problem-solving → review</b>.</p>
+          <p>Four core subjects. Each lesson is a short road: <b>idea → practice → problem → review</b>. The shape follows the
+            curriculum Danbi Education describes for its <b>Wink</b> home programme (Korea; Animal Friends is not affiliated).</p>
           <ul>
-            <li><b>Phonics</b> (4 steps): letter sounds a–z, short and long vowels, blends and digraphs, silent letters and tricky sounds.
-              Each lesson: <span class="how-road" data-how="phonics"></span></li>
-            <li><b>English</b> (4 stages): basic expressions, everyday expressions, my world, reading and grammar.
-              Each lesson: <span class="how-road" data-how="english"></span></li>
-            <li><b>Math</b> (5 levels): every level covers the six areas — numbers, calculation, shapes, measuring, patterns and data —
-              from first counting (3–4 years) to the upper primary years. Each lesson: <span class="how-road" data-how="math"></span></li>
-            <li><b>Bahasa Indonesia</b> (4 tahap): huruf a–z, suku kata, suku kata lanjutan, membaca kalimat.
-              Each lesson: <span class="how-road" data-how="bahasa"></span></li>
+            <li><b>Phonics</b> — 4 steps, letter sounds to tricky spellings. <span class="how-road" data-how="phonics"></span></li>
+            <li><b>English</b> — 4 stages, first expressions to reading. <span class="how-road" data-how="english"></span></li>
+            <li><b>Math</b> — 5 levels, first counting to upper primary. Every level covers numbers, calculation, shapes,
+              measuring, patterns and data. <span class="how-road" data-how="math"></span></li>
+            <li><b>Bahasa Indonesia</b> — 4 tahap, huruf a–z sampai membaca kalimat. <span class="how-road" data-how="bahasa"></span></li>
           </ul>
-          <p><b>Today’s Study</b> plans 10–15 minutes: two core subjects on each weekday, in turn (Phonics and Math, then English
-            and Bahasa), plus one Fun &amp; Joy game. A lesson not finished comes back the next day. At the weekend there is nothing new:
-            two lessons already played come back for review. Every stage ends with a review lesson before its treasure chest.</p>
-          <p>Ages: the first levels suit children from about 3; later levels reach early primary school. Use <b>Open every level</b>
-            below to let an older child start further on.</p>
+          <p><b>Today’s Study</b> is 10–15 minutes: two core lessons and one game. A lesson left unfinished comes back tomorrow.
+            Weekends bring nothing new — two played lessons come back for review. Each stage ends with a review and its chest.</p>
+          <p><b>Ages</b> about 3 to early primary. Turn on <b>Open every level</b> to let an older child start further on.</p>
         </div>
       </details>
-
-      <details class="g-row">
-        <summary><span class="g-ic" data-ic="clock" style="--h:#F5A623"></span>Play limit</summary>
-        <div class="g-body">
-          <div class="seg" data-seg="limit">
-            <button data-v="0">Off</button><button data-v="15">15 min</button><button data-v="30">30 min</button><button data-v="45">45 min</button>
-          </div>
-        </div>
-      </details>
-
-      <details class="g-row">
-        <summary><span class="g-ic" data-ic="shield" style="--h:#3CC46A"></span>Speech privacy</summary>
-        <div class="g-body">
-          <div class="seg" data-seg="speech">
-            <button data-v="echo">Echo</button><button data-v="check">Voice check</button><button data-v="tap">No mic</button>
-          </div>
-          <span class="seg-note" id="speech-note"></span>
-        </div>
-      </details>
-
-      <div class="g-row g-flat">
-        <span class="g-ic" data-ic="lock" style="--h:#F5B81C"></span>Open every level
-        <button class="toggle" data-toggle="open" aria-label="Open every level"><span class="sw-state"></span></button>
-      </div>
 
       <details class="g-row">
         <summary><span class="g-ic" data-ic="hint" style="--h:#FFC93C"></span>Try at home</summary>
         <div class="g-body"><p class="grown-tip" id="grown-tip"></p></div>
       </details>
 
-      <details class="g-row">
-        <summary><span class="g-ic" data-ic="settings" style="--h:#7C8BA1"></span>Settings</summary>
-        <div class="g-body g-switches">
-          <div class="g-sw"><span class="g-ic" data-ic="sound" style="--h:#3E9BF0"></span>Sound<button class="toggle" data-toggle="sound" aria-label="Sound"><span class="sw-state"></span></button></div>
-          <div class="g-sw"><span class="g-ic" data-ic="songs" style="--h:#A45CE0"></span>Nature sounds<button class="toggle" data-toggle="nature" aria-label="Nature sounds"><span class="sw-state"></span></button></div>
-          <div class="g-sw"><span class="g-ic" data-ic="star" style="--h:#FFC93C"></span>Bubbles &amp; wiggles<button class="toggle" data-toggle="motion" aria-label="Bubbles and wiggles"><span class="sw-state"></span></button></div>
-          <div class="grown-meta">
-            Friend: <b id="stat-char">—</b><br>
-            Voice in use: <b id="voice-name">—</b><br>
-            Indonesian voice: <b id="voice-id">—</b><br>
-            3D characters: <b id="stat-3d">—</b><br>
-            Works offline: <b id="stat-offline">—</b>
-          </div>
+      <!-- One plain group, like a phone's own settings: what it is called, one
+           line saying what it does, and the control on the right. Nothing is
+           hidden behind a twisty, because a grown-up came here to change
+           something, not to read. -->
+      <div class="g-row g-group">
+        <div class="g-group-top">
+          <span class="g-ic" data-ic="settings" style="--h:#7C8BA1"></span>
+          <div class="g-set-say"><b>Settings</b><small id="g-sum"></small></div>
         </div>
-      </details>
+        <div class="g-set">
+          <div class="g-set-say"><b>Play limit</b><small>Play stops when the time is up, after the game in hand.</small></div>
+          <div class="seg" data-seg="limit"><button data-v="0">Off</button><button data-v="15">15 min</button><button data-v="30">30 min</button><button data-v="45">45 min</button></div>
+        </div>
+        <div class="g-set">
+          <div class="g-set-say"><b>Speech privacy</b><small id="speech-note"></small></div>
+          <div class="seg" data-seg="speech"><button data-v="echo">Echo</button><button data-v="check">Voice check</button><button data-v="tap">No mic</button></div>
+        </div>
+        <div class="g-set">
+          <div class="g-set-say"><b>Open every level</b><small>Let an older child start further on, past the locked levels.</small></div>
+          <button class="toggle" data-toggle="open" aria-label="Open every level"><span class="sw-state"></span></button>
+        </div>
+        <div class="g-set">
+          <div class="g-set-say"><b>Sound</b><small>Your friend’s voice, and the sounds the games make.</small></div>
+          <button class="toggle" data-toggle="sound" aria-label="Sound"><span class="sw-state"></span></button>
+        </div>
+        <div class="g-set">
+          <div class="g-set-say"><b>Nature sounds</b><small>Birds and water behind the islands.</small></div>
+          <button class="toggle" data-toggle="nature" aria-label="Nature sounds"><span class="sw-state"></span></button>
+        </div>
+        <div class="g-set">
+          <div class="g-set-say"><b>Bubbles &amp; wiggles</b><small>Things that drift and bounce. Turn these off if they distract.</small></div>
+          <button class="toggle" data-toggle="motion" aria-label="Bubbles and wiggles"><span class="sw-state"></span></button>
+        </div>
+        <div class="grown-meta">
+          Friend: <b id="stat-char">—</b><br>
+          Voice in use: <b id="voice-name">—</b><br>
+          Indonesian voice: <b id="voice-id">—</b><br>
+          3D characters: <b id="stat-3d">—</b><br>
+          Works offline: <b id="stat-offline">—</b>
+        </div>
+      </div>
     </div>
 
     <div class="grown-btns">

@@ -92,7 +92,12 @@
   --dur-fast: 120ms; --dur-medium: 260ms; --dur-slow: 900ms;
 
   /* materials, from the mock-ups: cream cards, wooden signs */
-  --cream: #FFF6E4; --cream-2: #FCEBCB; --cream-edge: #E2C894;
+  /* --cream-hi is the lit top of a cream card. Seven rules across the app
+     ask for it (`linear-gradient(var(--cream-hi), var(--cream))`) and it was
+     never declared, so every one of them fell back to no background at all:
+     the grown-up rows, the tutorial text and most bottom sheets have been
+     showing the scenery straight through since they were written. */
+  --cream: #FFF6E4; --cream-hi: #FFFDF6; --cream-2: #FCEBCB; --cream-edge: #E2C894;
   --wood: #C9894B; --wood-2: #A8693A; --wood-dark: #6E3F1E; --wood-text: #FFF4DC;
   --ink-brown: #5B3A1E;
   --nav: #3D8BF2; --nav-dark: #2462C4;

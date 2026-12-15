@@ -586,14 +586,13 @@ body.lite .sheet.full { backdrop-filter: none; -webkit-backdrop-filter: none; ba
 .g-top { align-self: stretch; }
 .g-list { display: flex; flex-direction: column; gap: var(--space-3); width: min(600px, 100%); }
 .g-row { background: linear-gradient(var(--cream-hi), var(--cream)); border-radius: 22px; box-shadow: 0 5px 0 var(--cream-edge), var(--shadow-soft); color: var(--ink-brown); }
-.g-row > summary, .g-flat { display: flex; align-items: center; gap: var(--space-3); min-height: 64px; padding: 0 var(--space-4) 0 var(--space-3); font-size: 18px; font-weight: 700; cursor: pointer; list-style: none; }
+.g-row > summary { display: flex; align-items: center; gap: var(--space-3); min-height: 64px; padding: 0 var(--space-4) 0 var(--space-3); font-size: 18px; font-weight: 700; cursor: pointer; list-style: none; }
 .g-row > summary::-webkit-details-marker { display: none; }
 .g-row > summary::after { content: ""; margin-left: auto; width: 10px; height: 10px; border-right: 3px solid var(--ink-mute); border-bottom: 3px solid var(--ink-mute); rotate: -45deg; transition: rotate var(--dur-medium); }
 .g-row[open] > summary::after { rotate: 45deg; }
 .g-ic { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; color: var(--h); --ia: #fff; background: color-mix(in srgb, var(--h) 16%, #fff); }
 .g-ic svg { width: 72%; height: 72%; }
 .g-body { padding: 0 var(--space-4) var(--space-4); font-size: 16px; }
-.g-sw { display: flex; align-items: center; gap: var(--space-3); min-height: 56px; font-size: 17px; font-weight: 600; border-top: 1px solid var(--cream-2); }
 .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .stat { background: #fff; border-radius: 16px; padding: 10px 4px 9px; text-align: center; display: flex; flex-direction: column; line-height: 1.15; }
 .stat em { font-family: var(--emoji); font-style: normal; font-size: 20px; }
@@ -615,9 +614,32 @@ body.lite .sheet.full { backdrop-filter: none; -webkit-backdrop-filter: none; ba
 .grown-none, .grown-tip { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-brown); }
 .grown-tip b { display: block; }
 .seg { display: flex; background: #fff; border-radius: 14px; padding: 4px; gap: 4px; }
-.seg button { flex: 1; min-height: 46px; border-radius: 11px; font-size: 15px; font-weight: 700; color: var(--ink-soft); }
+/* The label shrinks a little on a narrow phone: "Voice check" ran edge to
+   edge of its pill at 320px. */
+.seg button { flex: 1; min-height: 46px; padding-inline: 4px; border-radius: 11px; font-size: clamp(13.5px, 3.9vw, 15px); font-weight: 700; color: var(--ink-soft); }
 .seg button.on { background: #2468C9; color: #fff; }   /* (white on it: 5.2:1) */
 .seg-note { display: block; margin-top: 8px; font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
+/* ---------- the grown-up's settings ----------
+   One group, read like a list: what the thing is called, one line saying
+   what it does, and the control on the right. The line is the point --
+   three of these switches used to carry no explanation at all, and the
+   speech choices carried a paragraph each, inside the buttons.
+   When the row runs out of room the control drops under the words rather
+   than squeezing them, so a 320px phone reads the same as a desktop. */
+.g-group { padding-bottom: var(--space-2); }
+.g-group-top { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-2) var(--space-3); }
+.g-group-top .g-set-say b { font-size: 19px; }
+.g-set { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--cream-2); }
+/* 10em, not 14: a switch is small enough to stay on the row even on a
+   320px phone, so only the wide segmented controls drop to their own line. */
+.g-set-say { flex: 1 1 10em; min-width: 0; }
+.g-set-say b { display: block; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+.g-set-say small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+.g-set-say small:empty { display: none; }
+.g-set .seg { flex: 1 1 15em; }
+.g-set .toggle { flex: none; margin-left: auto; }
+.g-group .grown-meta { margin: 0 var(--space-4); }
+
 .grown-meta { font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; padding-top: var(--space-2); border-top: 1px solid var(--cream-2); }
 .grown-meta b { color: var(--ink); }
 .grown-btns { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; }

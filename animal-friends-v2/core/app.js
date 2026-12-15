@@ -1032,10 +1032,22 @@
       });
     });
     $('speech-note').textContent = {
-      check: 'The browser checks the word. The audio is sent to the browser’s maker to be recognised (Google in Chrome, Apple in Safari, Microsoft in Edge).',
+      check: 'The browser does the listening, so the audio goes to its maker — Google, Apple or Microsoft.',
       echo: 'Records a moment and plays it back. Nothing leaves this device.',
-      tap: 'No microphone is used.'
-    }[P.setting('speech')] || 'Not chosen yet — you will be asked the first time Say It! is played.';
+      tap: 'The microphone is never used.'
+    }[P.setting('speech')] || 'Not chosen yet — Say It! will ask the first time.';
+
+    /* One line at the top of the group, so a grown-up can see where things
+       stand without reading six rows. (The same idea as the sentence under
+       a phone's own section headings.) */
+    const limitNow = P.setting('limit');
+    const onOff = (k) => P.setting(k) ? 1 : 0;
+    const sounds = onOff('sound') + onOff('nature');
+    $('g-sum').textContent = [
+      sounds === 2 ? 'Sound and nature sounds are on' : sounds === 1 ? (P.setting('sound') ? 'Sound is on, nature sounds off' : 'Only nature sounds are on') : 'Sound is off',
+      limitNow ? `play stops after ${limitNow} min` : 'no play limit',
+      P.setting('open') ? 'every level open' : null
+    ].filter(Boolean).join(' · ') + '.';
 
     $('voice-name').textContent = Audio.hasVoice() ? Audio.voiceName() : 'No English voice found on this device';
     $('voice-id').textContent = Audio.hasVoice('id') ? Audio.voiceName('id')

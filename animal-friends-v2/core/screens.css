@@ -391,7 +391,13 @@ body.still .jy-end.jy-go { animation: none; }
   .board-isles { background-image: url(../art/bg-island-wide.jpg); }
   /* a little more, so a stone sits on the wide picture's path with the
      same margin of sand round it as it has on the upright one */
-  .board-map { background-image: url(../art/bg-map-wide.jpg); --bsz: calc(var(--bw) * .76); }
+  /* The wide path carries the same ten stones over a shorter walk than the
+     upright one does -- about 0.09 of the board's width per step against
+     0.21 -- so the stones have to be drawn smaller here or the one to play
+     covers its neighbour. .62 is the largest that leaves daylight between
+     them on the longest map (Math, nine levels and a chest) and it still
+     sets each stone inside the painted sand with a margin. */
+  .board-map { background-image: url(../art/bg-map-wide.jpg); --bsz: calc(var(--bw) * .62); }
   /* The islets stand side by side here, so the friend stands at the
      islet's shoulder, on its ring of boulders, rather than up beside the
      icon where it would cover the next islet's name. */
@@ -422,7 +428,14 @@ body.still .jy-end.jy-go { animation: none; }
 /* ---------- 3. level map: stones on the painted dirt path ---------- */
 #map { gap: var(--space-2); }
 #map .tabs { flex: none; align-self: center; }
-.lv-node { position: absolute; z-index: 2; translate: -50% -50%; width: calc(var(--u) * .66); display: grid; justify-items: center; }
+/* `grid-template-columns: 100%` is what keeps a stone the size the rules
+   below say it is. Without it the one column is as wide as its widest
+   item, which is the name pill under the stone to play -- so that stone
+   was drawn as wide as its level's name, and "One, two, three" made a
+   148px stone where the rule asks for 134px. On the upright board the
+   stones stand far enough apart that nobody saw it; on the wide board
+   they are closer together and the stone to play covered the next one. */
+.lv-node { position: absolute; z-index: 2; translate: -50% -50%; width: calc(var(--u) * .66); display: grid; grid-template-columns: 100%; justify-items: center; }
 /* On a short screen (a phone on its side) the stones are drawn small,
    but each still takes a finger-sized touch — up to a point. A flat
    `--tap-min` pad was wider than the gap between two stones, so the

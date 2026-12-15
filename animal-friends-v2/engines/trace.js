@@ -286,8 +286,10 @@
         state = 'ready';
         caption(E.t(S, 'start'));
         pen.classList.remove('go');
-        // "Your turn!" once a round, after whatever is being said
-        if (!saidTurn && g === 0) { saidTurn = true; S.after(() => { if (mine() && state === 'ready') AF.Audio.say(E.t(S, 'yourTurn')); }, 0); }
+        // "Your turn!" once a round, after whatever is being said. (It waits
+        // past the round's instruction, which starts 320 ms in: with reduced
+        // motion there is no demo, and the instruction used to cut it off.)
+        if (!saidTurn && g === 0) { saidTurn = true; S.after(() => { if (mine() && state === 'ready') AF.Audio.say(E.t(S, 'yourTurn')); }, 450); }
       }
 
       /* ---- the child draws ---- */

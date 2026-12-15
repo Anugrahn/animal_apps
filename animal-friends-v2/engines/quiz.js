@@ -99,7 +99,8 @@
       }
       if (api.help >= 2) S.later(() => { if (still()) prompt(); }, 8000);
 
-      S.later(() => { prompt(); S.mark(); }, 320);
+      // (not if the child already answered: the question would cut the praise)
+      S.soon(() => { prompt(); S.mark(); }, 320, () => !locked);
     }
 
     function pick(btn, btns) {

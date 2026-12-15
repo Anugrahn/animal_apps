@@ -275,7 +275,7 @@
       E.bubble(S, cur.text || U.esc(cur.say));
       stage.querySelectorAll('.pop-need i').forEach(x => x.classList.remove('on'));
       S.replay = prompt;
-      S.later(() => { prompt(); S.mark(); }, 320);
+      S.soon(() => { prompt(); S.mark(); }, 320, () => !locked);
     }
 
     function spawn() {

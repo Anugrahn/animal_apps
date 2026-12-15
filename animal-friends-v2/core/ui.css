@@ -263,10 +263,17 @@ body[data-scene="literacy"] .scenery { background-image: url(../art/bg-abc.jpg);
 body[data-scene="stem"] .scenery     { background-image: url(../art/bg-stem.jpg); }
 body[data-scene="life"] .scenery     { background-image: url(../art/bg-heart.jpg); }
 body[data-scene="play"] .scenery     { background-image: url(../art/bg-play.jpg); }
-/* on a wide screen the island and map pictures sit in the middle, the
-   same picture softly blurred behind them */
+/* the island and map pictures with the same picture softly blurred
+   behind them, for whatever the board does not cover: a sliver beside an
+   upright picture on a tablet, the sides of the wide one on a very wide
+   screen. The blur takes its copy from whichever picture is on the board
+   (screens.css), so the colours behind match what is in front. */
 body[data-scene="isles"] .scenery { background-image: url(../art/bg-island.jpg); filter: blur(14px) saturate(1.1); }
 body[data-scene="map"] .scenery   { background-image: url(../art/bg-map.jpg); filter: blur(14px) saturate(1.1); }
+@media (min-aspect-ratio: 1/1) {
+  body[data-scene="isles"] .scenery { background-image: url(../art/bg-island-wide.jpg); }
+  body[data-scene="map"] .scenery   { background-image: url(../art/bg-map-wide.jpg); }
+}
 .sc-hills, .sc-tree, .sc-leaves { display: none; }
 /* The party gel: one coloured film over whichever background is up, so
    every screen is lit by the same party and no screen is re-painted on

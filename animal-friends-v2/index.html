@@ -16,6 +16,16 @@
   <link rel="stylesheet" href="core/screens.css">
   <link rel="stylesheet" href="engines/engines.css">
   <link rel="stylesheet" href="core/motion.css">
+
+  <!-- How many guests opened the party app, and how many really played.
+       Vercel Web Analytics: a count of page views and of how many
+       different devices opened the app, with no cookie and nothing that
+       says who anyone is. The queue below has to exist before the script
+       does, because the script is deferred and the app calls `va()` as
+       soon as a child starts a game -- without the queue those first
+       calls would land on an undefined function and be lost. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 

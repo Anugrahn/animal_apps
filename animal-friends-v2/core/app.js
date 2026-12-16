@@ -758,6 +758,14 @@
     if (from === 'quest' && AF.PARTY) level = AF.Levels.shorten(level, AF.PARTY.caps);
 
     current = { module: mod, level: level, index: index, area: mod.area, tier: level.tier || 0, from: from || 'map' };
+    /* The one place a child really starts playing, so it is the one place
+       that counts as "played" rather than "opened". Sent as a page view
+       because named events need a paid Vercel plan; the subject's id is
+       used and nothing else, so the list of paths stays short and carries
+       nothing about the child. It sits after the two returns above on
+       purpose: a level that stops for the play limit or for the speech
+       question was not played. */
+    if (window.va) window.va('pageview', { path: '/main/' + mod.id });
     P.noteAttempt(mod.id, level.id);
     P.get().lastModule = mod.id;
     // a Bahasa Indonesia lesson is spoken in Indonesian

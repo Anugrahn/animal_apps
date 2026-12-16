@@ -134,6 +134,34 @@
     }, 1200);
   }
 
+  /* ---------- the whole screen ---------- */
+  /* Installed, the manifest asks for fullscreen and the app simply opens
+     that way. Opened as a link -- which is how a party guest opens it --
+     only a tap can ask, so the child's very first tap asks once.
+
+     Once, and never again: if a grown-up presses Escape or swipes the bars
+     back, the app takes that as the answer and stops asking. Asking on
+     every tap would turn a child's game into a fight with the browser.
+
+     On an iPhone there is nothing to call: Safari gives a page no
+     fullscreen at all there (only a video gets it). Added to the Home
+     Screen it still opens without the browser's bars, which is as close
+     as that device comes, and `apple-mobile-web-app-capable` in the page
+     already asks for that. A refusal anywhere else is swallowed: the
+     layout has always worked inside a tab and still does. */
+  let askDone = false;
+  const whole = () => document.fullscreenElement || document.webkitFullscreenElement;
+
+  function askWhole() {
+    if (askDone || whole()) return;
+    const el = document.documentElement;
+    const go = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!go) { askDone = true; return; }             // iPhone: nothing to ask
+    askDone = true;
+    try { Promise.resolve(go.call(el, { navigationUI: 'hide' })).catch(() => {}); }
+    catch (e) { /* a browser that refuses outright: stay in the tab */ }
+  }
+
   /* ---------- watching ---------- */
   let queued = false;
   const soon = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; apply(false); }); } };
@@ -142,6 +170,8 @@
     new MutationObserver(soon).observe(document.body, { attributes: true, attributeFilter: ['data-screen'] });
     const host = document.getElementById('play-host');
     if (host) new MutationObserver(soon).observe(host, { childList: true });
+    // the first tap asks for the whole screen; a grown-up leaving it ends the asking
+    document.addEventListener('click', askWhole, { once: true });
     // fullscreen or an installed app may allow what a tab did not
     document.addEventListener('fullscreenchange', () => apply(true));
     document.addEventListener('webkitfullscreenchange', () => apply(true));
